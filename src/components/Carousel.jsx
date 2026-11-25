@@ -44,7 +44,7 @@ export default function Carousel() {
         className={styles.viewport}
         tabIndex={0}
         role="region"
-        aria-label="Researcher affiliations. Focus or hover to pause the logos."
+        aria-label="Researcher affiliations. Hover or use keyboard focus to pause the logos."
       >
         <div className={styles.track}>
           <LogoGroup />

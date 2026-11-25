@@ -39,9 +39,14 @@
   animation: drift 60s linear infinite;
 }
 
-.viewport:hover .track,
-.viewport:focus-within .track {
+.viewport:focus-visible .track {
   animation-play-state: paused;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .viewport:hover .track {
+    animation-play-state: paused;
+  }
 }
 
 .group {
