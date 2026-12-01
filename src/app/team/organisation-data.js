@@ -264,7 +264,7 @@ export const advisors = [
   },
   {
     id: "advisor-melvin-cheng",
-    name: "Melvin Cheng",
+    name: "Melwin Cheng",
     title: "Bioengineering and Data Science, Stanford University",
     role: "Founding Advisor",
     tier: "advisor",
