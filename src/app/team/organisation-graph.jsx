@@ -519,7 +519,7 @@ function ProfileDrawer({ person, onClose }) {
         <div className={styles.profileIntro}>
           <Avatar person={person} size="profile" />
           <div>
-            <p className={styles.profileTier}>{tierLabels[person.tier]}</p>
+            <p className={styles.profileTier}>{person.role || tierLabels[person.tier]}</p>
             <h2 id={profileTitleId}>{person.name}</h2>
             <p className={styles.profileRole}>{person.title}</p>
           </div>
@@ -577,6 +577,7 @@ function AdvisorCard({ person, onSelect, reduced }) {
         <span className={styles.advisorCopy}>
           <span className={styles.advisorName}>{person.name}</span>
           <span className={styles.advisorTitle}>{person.title}</span>
+          {person.role ? <span className={styles.advisorRole}>{person.role}</span> : null}
         </span>
         <MoreCue label="credentials" />
       </span>

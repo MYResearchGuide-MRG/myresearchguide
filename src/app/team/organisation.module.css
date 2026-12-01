@@ -676,7 +676,7 @@
 }
 
 .advisorCard .plate {
-  --plate-height: 11rem;
+  --plate-height: 12rem;
 }
 
 .advisorCopy {
@@ -700,6 +700,13 @@
   font-style: italic;
   line-height: 1.45;
   overflow-wrap: anywhere;
+}
+
+.advisorRole {
+  color: var(--org-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
 }
 
 /* Profile drawer. */
