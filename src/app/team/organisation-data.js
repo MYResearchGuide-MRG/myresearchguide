@@ -86,6 +86,18 @@ export const people = [
     ],
   },
   {
+    id: "janelle-tan-en-xin",
+    name: "Janelle Tan En Xin",
+    title: "Tech Member",
+    tier: "member",
+    departments: ["tech"],
+    image: "/profile/team/janelle-tan-en-xin-2.jpg",
+    links: [
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/janelletanenxin/" },
+      { label: "Personal Website", url: "https://janelleis.online/" },
+    ],
+  },
+  {
     id: "caryn-see-jing-ern",
     name: "Caryn See Jing Ern",
     title: "Media & Marketing Member",
@@ -127,7 +139,7 @@ export const departments = [
     id: "tech",
     name: "Tech",
     icon: "code",
-    memberIds: ["fathy-rashad", "ernest-tan-yong-xin"],
+    memberIds: ["fathy-rashad", "ernest-tan-yong-xin", "janelle-tan-en-xin"],
   },
   {
     id: "media",

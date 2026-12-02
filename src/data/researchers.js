@@ -528,6 +528,21 @@ export const researchers = [
     twitter: '',
     github: '',
     interview: ''
+  },
+  {
+    name: 'LiRen Thow',
+    tagline: 'Graduate Teaching Assistant @ Imperial',
+    universities: ['Imperial College London'],
+    field: ['Mechanical Engineering', 'Battery Systems'],
+    level: 'PhD',
+    research: 'Active balancing effects on battery State of Health estimation; software to test automotive battery management systems',
+    image: '/researchers/liren-thow.jpg',
+    linkedin: 'https://www.linkedin.com/in/lirenthow/',
+    scholar: '',
+    website: '',
+    twitter: '',
+    github: '',
+    interview: ''
   }
 ];
 
