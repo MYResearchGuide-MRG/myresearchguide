@@ -543,6 +543,159 @@ export const researchers = [
     twitter: '',
     github: '',
     interview: ''
+  },
+  {
+    name: 'Dr. Leong Kuan Yew',
+    tagline: 'Lead Researcher @ A.I. System Research Co. Ltd., Kyoto',
+    universities: [
+      "A.I. System Research Co. Ltd.",
+      "Monash University"
+    ],
+    field: [
+      "Computer Vision",
+      "AI",
+      "Wearable Technology"
+    ],
+    level: 'Industry',
+    research: 'Deep learning for face recognition, auto-annotation, image classification and object detection; generative AI',
+    image: '/researchers/myssp/leong-kuan-yew.jpg',
+    linkedin: 'https://www.linkedin.com/in/dr-kuan-yew-leong-ph-d-756161122',
+    scholar: '',
+    website: '',
+    twitter: '',
+    github: '',
+    interview: ''
+  },
+  {
+    name: 'Dr. Tan Jing Jie',
+    tagline: 'Research Fellow @ NUS',
+    universities: ['NUS'],
+    field: [
+      "NLP",
+      "Machine Learning",
+      "Trustworthy AI"
+    ],
+    level: 'Postdoc',
+    research: 'Natural language processing, machine learning and trustworthy AI; personality and emotion understanding with LLMs',
+    image: '/researchers/myssp/tan-jing-jie.jpg',
+    linkedin: 'https://www.linkedin.com/in/jingjietan/',
+    scholar: '',
+    website: 'https://jingjietan.com/',
+    twitter: '',
+    github: '',
+    interview: ''
+  },
+  {
+    name: 'Fan Xiaoyan',
+    tagline: 'M.Phil. Researcher in AI @ HKUST (Guangzhou)',
+    universities: [
+      "HKUST (Guangzhou)",
+      "Universiti Malaya"
+    ],
+    field: [
+      "AI",
+      "Physics"
+    ],
+    level: 'Masters',
+    research: 'Fundamental physics and machine learning; research internships in neutrino and dark matter detection and neutrino oscillation',
+    image: '/researchers/myssp/fan-xiaoyan.jpg',
+    linkedin: 'https://www.linkedin.com/in/xiaoyan-fan-38a1a11b4/',
+    scholar: '',
+    website: '',
+    twitter: '',
+    github: '',
+    interview: ''
+  },
+  {
+    name: 'Alizishaan Khatri',
+    tagline: 'Founder & CEO @ Wrynx Inc, ex-Roblox, ex-Meta',
+    universities: ['Wrynx Inc'],
+    field: [
+      "AI Safety",
+      "AI Infrastructure"
+    ],
+    level: 'Industry',
+    research: 'Runtime analysis of AI model internals; non-determinism in LLM inference',
+    image: '/researchers/myssp/alizishaan-khatri.jpg',
+    linkedin: 'https://www.linkedin.com/in/alizishaan-khatri-32a20637/',
+    scholar: '',
+    website: '',
+    twitter: '',
+    github: '',
+    interview: ''
+  },
+  {
+    name: 'Dr. Yee Peng Phoon',
+    tagline: 'Translational Scientist @ CWRU',
+    universities: ['Case Western Reserve University'],
+    field: [
+      "Cancer Immunology",
+      "Immunotherapy"
+    ],
+    level: 'Industry',
+    research: 'Translational cancer immunotherapy',
+    image: '/researchers/myssp/yee-peng-phoon.jpg',
+    linkedin: 'https://www.linkedin.com/in/yee-peng-phoon-9197a1b9/',
+    scholar: '',
+    website: '',
+    twitter: '',
+    github: '',
+    interview: ''
+  },
+  {
+    name: 'Assoc. Prof. Ir. Ts. Dr. Toh Pey Yi',
+    tagline: 'Associate Professor in Chemical Engineering @ UTAR',
+    universities: ['Universiti Tunku Abdul Rahman'],
+    field: [
+      "Chemical Engineering",
+      "Environmental Engineering"
+    ],
+    level: 'Industry',
+    research: 'Sustainable chemical engineering, microalgae technology, wastewater treatment and carbon capture',
+    image: '/researchers/myssp/toh-pey-yi.jpg',
+    linkedin: 'https://www.linkedin.com/in/pey-yi-toh-3ba08841/',
+    scholar: '',
+    website: '',
+    twitter: '',
+    github: '',
+    interview: ''
+  },
+  {
+    name: 'Dr. Siao Chi Mok',
+    tagline: 'PhD in Pure Mathematics, University of Cambridge',
+    universities: ['Cambridge'],
+    field: [
+      "Mathematics",
+      "Combinatorial Algebraic Geometry"
+    ],
+    level: 'Postdoc',
+    research: 'Combinatorial algebraic geometry; spaces of trees',
+    image: '/researchers/myssp/siao-chi-mok.jpg',
+    linkedin: '',
+    scholar: '',
+    website: '',
+    twitter: '',
+    github: '',
+    interview: ''
+  },
+  {
+    name: 'Dr. Elpidia Juli',
+    tagline: 'Independent Researcher, PhD from Universiti Malaysia Sabah',
+    universities: ['Universiti Malaysia Sabah'],
+    field: [
+      "Sociology",
+      "Social Anthropology",
+      "Data Analytics"
+    ],
+    level: 'Industry',
+    research: 'Subjective well-being, life satisfaction and socio-economic dynamics in Sabah; community-based action research',
+    image: '/researchers/myssp/elpidia-juli.jpg',
+    linkedin: 'https://www.linkedin.com/in/elpidiajuli93/',
+    scholar: '',
+    website: '',
+    twitter: '',
+    github: '',
+    interview: ''
   }
 ];
 
