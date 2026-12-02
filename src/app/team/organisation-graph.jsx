@@ -316,7 +316,9 @@ function departmentRoster(department, peopleById) {
 function DepartmentBranch({ department, index, onSelect, peopleById, reduced }) {
   const ref = useRef(null);
   const shown = useInView(ref, { once: true, amount: 0.3 });
-  const [active, setActive] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [keyboardFocused, setKeyboardFocused] = useState(false);
+  const active = hovered || keyboardFocused;
   const roster = departmentRoster(department, peopleById);
 
   return (
@@ -327,10 +329,10 @@ function DepartmentBranch({ department, index, onSelect, peopleById, reduced }) 
       data-shown={shown}
       /* Cascade across a desktop row of four. */
       style={{ "--column": index % 4 }}
-      onPointerEnter={() => setActive(true)}
-      onPointerLeave={() => setActive(false)}
-      onFocus={() => setActive(true)}
-      onBlur={() => setActive(false)}
+      onPointerEnter={() => setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={(event) => setKeyboardFocused(event.target.matches(":focus-visible"))}
+      onBlur={() => setKeyboardFocused(false)}
     >
       <div className={styles.treeRoot}>
         <DepartmentHeaderGraphic icon={department.icon} seed={index} shown={shown} active={active} reduced={reduced} />
