@@ -1,37 +1,14 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import {
-  ArrowUpRight,
-  CalendarDays,
-  Camera,
-  ChevronDown,
-  ChevronRight,
-  ClipboardList,
-  Code2,
-  ExternalLink,
-  Handshake,
-  Linkedin,
-  PenLine,
-  WalletCards,
-  X,
-} from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { ExternalLink, ChevronRight, Linkedin, X } from "lucide-react";
+import { motion, useInView } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { useHydrationSafeReducedMotion } from "@/components/ui/use-hydration-safe-reduced-motion";
+import DepartmentHeaderGraphic from "./department-header-graphic";
 import { advisors, departments, people } from "./organisation-data";
 import styles from "./organisation.module.css";
-
-const departmentIcons = {
-  code: Code2,
-  camera: Camera,
-  handshake: Handshake,
-  clipboard: ClipboardList,
-  calendar: CalendarDays,
-  pen: PenLine,
-  wallet: WalletCards,
-};
 
 const tierLabels = {
   executive: "Executive leadership",
@@ -151,13 +128,6 @@ function Avatar({ person, size = "member" }) {
   );
 }
 
-const departmentPanelId = (departmentId) => `department-drawer-${departmentId}`;
-
-function DepartmentIcon({ icon }) {
-  const Icon = departmentIcons[icon] || Code2;
-  return <Icon size={20} strokeWidth={1.8} aria-hidden="true" />;
-}
-
 /* Persistent chevron so it reads as "there is more behind this card" without
    needing a hover to discover it. */
 function MoreCue({ label }) {
@@ -169,11 +139,11 @@ function MoreCue({ label }) {
   );
 }
 
-function PersonNode({ person, variant, onSelect, active = false, reduced }) {
+function PersonNode({ person, variant, onSelect, reduced }) {
   return (
     <motion.button
       type="button"
-      className={classNames(styles.personNode, styles[`personNode${variant[0].toUpperCase()}${variant.slice(1)}`], active && styles.personNodeActive)}
+      className={classNames(styles.personNode, styles[`personNode${variant[0].toUpperCase()}${variant.slice(1)}`])}
       onClick={() => onSelect(person)}
       data-person-control="true"
       {...cardMotion(reduced)}
@@ -185,260 +155,6 @@ function PersonNode({ person, variant, onSelect, active = false, reduced }) {
         <MoreCue label="credentials" />
       </span>
     </motion.button>
-  );
-}
-
-function DepartmentNode({ department, active, onSelect, peopleById, reduced }) {
-  const Icon = departmentIcons[department.icon] || Code2;
-  const director = department.directorId ? peopleById.get(department.directorId) : null;
-  const count = department.memberIds.length + (director ? 1 : 0);
-
-  return (
-    <motion.button
-      type="button"
-      className={classNames(styles.departmentNode, active && styles.departmentNodeActive)}
-      onClick={() => onSelect(department.id)}
-      aria-haspopup="dialog"
-      aria-expanded={active}
-      /* The panel only exists while open, so the reference is dropped when
-         closed rather than pointing at a missing id. */
-      aria-controls={active ? departmentPanelId(department.id) : undefined}
-      data-department-control="true"
-      {...cardMotion(reduced)}
-    >
-      <span className={styles.departmentIcon}>
-        <Icon size={26} strokeWidth={1.6} aria-hidden="true" />
-      </span>
-      <span className={styles.plate}>
-        <span className={styles.departmentName}>{department.name}</span>
-        <span className={styles.departmentOwner}>
-          {director ? `Led by ${director.name}` : "Shared unit"}
-        </span>
-        <MoreCue label={`${count} ${count === 1 ? "person" : "people"}`} />
-      </span>
-    </motion.button>
-  );
-}
-
-function MemberRow({ person, departmentId, onSelect, isLead }) {
-  const otherDepartments = person.departments
-    .filter((id) => id !== departmentId)
-    .map((id) => departmentNames.get(id))
-    .filter(Boolean);
-
-  return (
-    <button
-      type="button"
-      className={classNames(styles.memberRow, isLead && styles.memberRowLead)}
-      onClick={() => onSelect(person)}
-      data-person-control="true"
-    >
-      <Avatar person={person} size="member" />
-      <span className={styles.memberRowCopy}>
-        <span className={styles.memberRowName}>{person.name}</span>
-        <span className={styles.memberRowTitle}>
-          {departmentNames.get(departmentId)} {isLead ? "Director" : "Member"}
-        </span>
-      </span>
-      {otherDepartments.length > 0 ? (
-        <span className={styles.memberRowAffiliations}>{otherDepartments.join(" / ")}</span>
-      ) : null}
-      <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
-    </button>
-  );
-}
-
-/* Director first, then members — shared by the mobile accordion and the
-   desktop overlay so both list people in the same order. */
-function departmentRoster(department, peopleById) {
-  const director = department.directorId ? peopleById.get(department.directorId) : null;
-  const members = department.memberIds
-    .map((id) => peopleById.get(id))
-    .filter(Boolean)
-    .sort((first, second) => {
-      if (first.tier === "director" && second.tier !== "director") return -1;
-      if (second.tier === "director" && first.tier !== "director") return 1;
-      return 0;
-    });
-  return director ? [director, ...members] : members;
-}
-
-function DepartmentExpansion({ department, peopleById, onSelect, mobile = false, isOpen = false }) {
-  const departmentPeople = departmentRoster(department, peopleById);
-  const panelId = `department-panel-${department.id}${mobile ? "-mobile" : ""}`;
-
-  return (
-    <section
-      id={panelId}
-      className={classNames(styles.departmentExpansion, mobile && styles.departmentExpansionMobile)}
-      aria-label={`${department.name} people`}
-      hidden={!isOpen}
-      data-department-expansion="true"
-    >
-      <div className={styles.expansionHeader}>
-        <div className={styles.expansionTitleGroup}>
-          <span className={styles.expansionIcon}>
-            <DepartmentIcon icon={department.icon} />
-          </span>
-          <div>
-            <h3>{department.name}</h3>
-          </div>
-        </div>
-        <span className={styles.expansionCount}>{departmentPeople.length} {departmentPeople.length === 1 ? "person" : "people"}</span>
-      </div>
-      <div className={styles.memberList}>
-        {departmentPeople.map((person) => (
-          <MemberRow
-            key={person.id}
-            person={person}
-            departmentId={department.id}
-            onSelect={onSelect}
-            isLead={person.id === department.directorId}
-          />
-        ))}
-      </div>
-    </section>
-  );
-}
-
-/* Desktop department view. This used to be a static panel that appeared below
-   the grid, which made the whole section feel like a table. Now it flies in
-   over the graph and hands off to the profile drawer, so drilling into a
-   department reads as navigation rather than an expanding row. */
-function DepartmentDrawer({ department, peopleById, onSelectPerson, onClose, reduced }) {
-  const panelRef = useRef(null);
-  const closeButtonRef = useRef(null);
-
-  useEffect(() => {
-    if (!department) return undefined;
-
-    const previousFocus = document.activeElement;
-    const panel = panelRef.current;
-    const focusableSelector =
-      'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
-
-    closeButtonRef.current?.focus();
-
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        onClose();
-        return;
-      }
-
-      if (event.key !== "Tab") return;
-      // Queried per keystroke: the roster is staggered in, so a list captured
-      // on mount would miss rows that mounted after it.
-      const focusableElements = panel?.querySelectorAll(focusableSelector) || [];
-      if (focusableElements.length === 0) return;
-
-      const first = focusableElements[0];
-      const last = focusableElements[focusableElements.length - 1];
-
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-
-    // Scroll locking lives in the parent: this drawer's exit animation outlasts
-    // the profile drawer's mount during a handoff, so two save/restore pairs
-    // here would interleave and leave the body stuck.
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      if (previousFocus instanceof HTMLElement) previousFocus.focus();
-    };
-  }, [department, onClose]);
-
-  if (!department) return null;
-
-  const roster = departmentRoster(department, peopleById);
-  const panelId = departmentPanelId(department.id);
-  const titleId = `${panelId}-title`;
-
-  return (
-    <motion.div
-      className={styles.departmentLayer}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: reduced ? 0 : 0.28, ease: EASE }}
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-    >
-      <motion.aside
-        ref={panelRef}
-        id={panelId}
-        className={styles.departmentPanel}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        data-department-expansion="true"
-        initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.92, y: 26 }}
-        animate={reduced ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
-        exit={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.96, y: 14 }}
-        transition={
-          reduced ? { duration: 0 } : { type: "spring", stiffness: 320, damping: 30, mass: 0.9 }
-        }
-      >
-        <button
-          ref={closeButtonRef}
-          type="button"
-          className={styles.profileClose}
-          onClick={onClose}
-          aria-label={`Close ${department.name}`}
-          title="Close"
-        >
-          <X size={20} strokeWidth={1.8} aria-hidden="true" />
-        </button>
-
-        <div className={styles.departmentPanelHeader}>
-          <motion.span
-            className={styles.departmentPanelIcon}
-            initial={reduced ? false : { scale: 0.7, opacity: 0 }}
-            animate={reduced ? false : { scale: 1, opacity: 1 }}
-            transition={{ duration: 0.4, ease: EASE, delay: reduced ? 0 : 0.05 }}
-          >
-            <DepartmentIcon icon={department.icon} />
-          </motion.span>
-          <div>
-            <p className={styles.departmentPanelKicker}>Department</p>
-            <h3 id={titleId}>{department.name}</h3>
-            <p className={styles.departmentPanelCount}>
-              {roster.length} {roster.length === 1 ? "person" : "people"}
-            </p>
-          </div>
-        </div>
-
-        <div className={styles.departmentPanelList}>
-          {roster.map((person, index) => (
-            <motion.div
-              key={person.id}
-              initial={reduced ? false : { opacity: 0, x: -14 }}
-              animate={reduced ? false : { opacity: 1, x: 0 }}
-              transition={{
-                duration: 0.34,
-                ease: EASE,
-                delay: reduced ? 0 : 0.08 + index * 0.045,
-              }}
-            >
-              <MemberRow
-                person={person}
-                departmentId={department.id}
-                onSelect={onSelectPerson}
-                isLead={person.id === department.directorId}
-              />
-            </motion.div>
-          ))}
-        </div>
-      </motion.aside>
-    </motion.div>
   );
 }
 
@@ -585,63 +301,97 @@ function AdvisorCard({ person, onSelect, reduced }) {
   );
 }
 
+/* ---- Department tree: a branch drops from every department to its people. */
+function countLabel(count) {
+  return `${count} ${count === 1 ? "person" : "people"}`;
+}
+
+/* Director first, then members. */
+function departmentRoster(department, peopleById) {
+  const director = department.directorId ? peopleById.get(department.directorId) : null;
+  const members = department.memberIds.map((id) => peopleById.get(id)).filter(Boolean);
+  return director ? [director, ...members] : members;
+}
+
+function DepartmentBranch({ department, index, onSelect, peopleById, reduced }) {
+  const ref = useRef(null);
+  const shown = useInView(ref, { once: true, amount: 0.3 });
+  const [hovered, setHovered] = useState(false);
+  const [keyboardFocused, setKeyboardFocused] = useState(false);
+  const active = hovered || keyboardFocused;
+  const roster = departmentRoster(department, peopleById);
+
+  return (
+    <section
+      ref={ref}
+      className={styles.treeBranch}
+      aria-label={`${department.name} people`}
+      data-shown={shown}
+      /* Cascade across a desktop row of four. */
+      style={{ "--column": index % 4 }}
+      onPointerEnter={() => setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={(event) => setKeyboardFocused(event.target.matches(":focus-visible"))}
+      onBlur={() => setKeyboardFocused(false)}
+    >
+      <div className={styles.treeRoot}>
+        <DepartmentHeaderGraphic icon={department.icon} seed={index} shown={shown} active={active} reduced={reduced} />
+        <div className={styles.treeRootCopy}>
+          <h3>{department.name}</h3>
+          <span className={styles.treeRootMeta}>{countLabel(roster.length)}</span>
+        </div>
+      </div>
+      <ul className={styles.treeLeaves}>
+        {roster.map((person, row) => (
+          <li key={person.id} className={styles.treeLeaf} style={{ "--row": row }}>
+            <button type="button" className={styles.treeLeafButton} onClick={() => onSelect(person)} data-person-control="true">
+              <Avatar person={person} size="member" />
+              <span className={styles.deptPersonCopy}>
+                <span className={styles.deptPersonName}>{person.name}</span>
+                {person.id === department.directorId ? <span className={styles.deptPersonRole}>Director</span> : null}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function DepartmentTree({ onSelect, peopleById, reduced }) {
+  return (
+    <div className={styles.deptTree}>
+      {departments.map((department, index) => (
+        <DepartmentBranch
+          key={department.id}
+          department={department}
+          index={index}
+          onSelect={onSelect}
+          peopleById={peopleById}
+          reduced={reduced}
+        />
+      ))}
+    </div>
+  );
+}
+
 export default function OrganisationGraph() {
-  const [activeDepartmentId, setActiveDepartmentId] = useState(null);
   const [activePersonId, setActivePersonId] = useState(null);
-  // Both breakpoints share the active-department id (it also drives the
-  // director highlight), so the surface is tracked separately to keep the
-  // desktop overlay from firing on top of the mobile accordion.
-  const [departmentSurface, setDepartmentSurface] = useState(null);
   const peopleById = useMemo(() => new Map(people.map((person) => [person.id, person])), []);
   const allProfilesById = useMemo(
     () => new Map([...people, ...advisors].map((person) => [person.id, person])),
     [],
   );
   const activeProfile = activePersonId ? allProfilesById.get(activePersonId) : null;
-  const activeDepartment =
-    activeDepartmentId && departmentSurface === "desktop"
-      ? departments.find((department) => department.id === activeDepartmentId) || null
-      : null;
-
-  const toggleDepartment = useCallback((departmentId, surface) => {
-    setActiveDepartmentId((currentId) => (currentId === departmentId ? null : departmentId));
-    setDepartmentSurface(surface);
-  }, []);
-
-  const handleDesktopDepartmentSelect = useCallback(
-    (departmentId) => toggleDepartment(departmentId, "desktop"),
-    [toggleDepartment],
-  );
-
-  const handleMobileDepartmentSelect = useCallback(
-    (departmentId) => toggleDepartment(departmentId, "mobile"),
-    [toggleDepartment],
-  );
-
   const handlePersonSelect = useCallback((person) => {
     setActivePersonId(person.id);
-  }, []);
-
-  // Picking someone out of a department hands off to their profile instead of
-  // stacking two dialogs, which is what makes the drill-down feel like a jump
-  // rather than a panel opening on top of a panel.
-  const handleDepartmentPersonSelect = useCallback((person) => {
-    setActiveDepartmentId(null);
-    setActivePersonId(person.id);
-  }, []);
-
-  const handleDepartmentClose = useCallback(() => {
-    setActiveDepartmentId(null);
   }, []);
 
   const handleProfileClose = useCallback(() => {
     setActivePersonId(null);
   }, []);
 
-  // One owner for the body scroll lock, keyed on "is any overlay open" rather
-  // than on either drawer's lifecycle, so a department-to-profile handoff never
-  // unlocks mid-flight or leaves the page frozen once both have closed.
-  const overlayOpen = Boolean(activeDepartment || activeProfile);
+  const overlayOpen = Boolean(activeProfile);
   useEffect(() => {
     if (!overlayOpen) return undefined;
     const previousOverflow = document.body.style.overflow;
@@ -650,20 +400,6 @@ export default function OrganisationGraph() {
       document.body.style.overflow = previousOverflow;
     };
   }, [overlayOpen]);
-
-  useEffect(() => {
-    if (!activeDepartmentId) return undefined;
-
-    const handleDocumentClick = (event) => {
-      if (!(event.target instanceof Element)) return;
-      if (!event.target.closest("[data-department-control], [data-department-expansion]")) {
-        setActiveDepartmentId(null);
-      }
-    };
-
-    document.addEventListener("click", handleDocumentClick);
-    return () => document.removeEventListener("click", handleDocumentClick);
-  }, [activeDepartmentId]);
 
   const directors = people.filter((person) => person.tier === "director");
   const executives = people.filter((person) => person.tier === "executive");
@@ -733,7 +469,6 @@ export default function OrganisationGraph() {
                   person={person}
                   variant="director"
                   onSelect={handlePersonSelect}
-                  active={person.departments.includes(activeDepartmentId)}
                   reduced={prefersReducedMotion}
                 />
               ))}
@@ -746,18 +481,7 @@ export default function OrganisationGraph() {
             <div className={styles.layerHeading}>
               <h2>Departments</h2>
             </div>
-            <StaggerGroup className={styles.departmentGrid} reduced={prefersReducedMotion}>
-              {departments.map((department) => (
-                <DepartmentNode
-                  key={department.id}
-                  department={department}
-                  active={department.id === activeDepartmentId}
-                  onSelect={handleDesktopDepartmentSelect}
-                  peopleById={peopleById}
-                  reduced={prefersReducedMotion}
-                />
-              ))}
-            </StaggerGroup>
+            <DepartmentTree onSelect={handlePersonSelect} peopleById={peopleById} reduced={prefersReducedMotion} />
           </Reveal>
 
         </div>
@@ -791,7 +515,6 @@ export default function OrganisationGraph() {
                   person={person}
                   variant="director"
                   onSelect={handlePersonSelect}
-                  active={person.departments.includes(activeDepartmentId)}
                   reduced={prefersReducedMotion}
                 />
               ))}
@@ -802,53 +525,11 @@ export default function OrganisationGraph() {
             <div className={styles.layerHeading}>
               <h2>Departments</h2>
             </div>
-            <div className={styles.mobileDepartments}>
-              {departments.map((department) => {
-                const isActive = department.id === activeDepartmentId;
-                const panelId = `department-panel-${department.id}-mobile`;
-
-                return (
-                  <div key={department.id} className={styles.mobileDepartment}>
-                    <button
-                      type="button"
-                      className={classNames(styles.mobileDepartmentTrigger, isActive && styles.mobileDepartmentTriggerActive)}
-                      onClick={() => handleMobileDepartmentSelect(department.id)}
-                      aria-expanded={isActive}
-                      aria-controls={panelId}
-                      data-department-control="true"
-                    >
-                      <span className={styles.mobileDepartmentIcon}><DepartmentIcon icon={department.icon} /></span>
-                      <span className={styles.mobileDepartmentName}>{department.name}</span>
-                      <ChevronDown size={19} strokeWidth={1.8} aria-hidden="true" />
-                    </button>
-                    <DepartmentExpansion
-                      department={department}
-                      peopleById={peopleById}
-                      onSelect={handlePersonSelect}
-                      mobile
-                      isOpen={isActive}
-                    />
-                  </div>
-                );
-              })}
-            </div>
+            <DepartmentTree onSelect={handlePersonSelect} peopleById={peopleById} reduced={prefersReducedMotion} />
           </div>
         </div>
       </div>
       </section>
-
-      <AnimatePresence>
-        {activeDepartment ? (
-          <DepartmentDrawer
-            key={activeDepartment.id}
-            department={activeDepartment}
-            peopleById={peopleById}
-            onSelectPerson={handleDepartmentPersonSelect}
-            onClose={handleDepartmentClose}
-            reduced={prefersReducedMotion}
-          />
-        ) : null}
-      </AnimatePresence>
 
       <ProfileDrawer person={activeProfile} onClose={handleProfileClose} />
     </section>

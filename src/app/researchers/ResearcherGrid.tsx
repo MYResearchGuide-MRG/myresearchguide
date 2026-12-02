@@ -21,7 +21,6 @@ import {
   FlaskConical,
   SlidersHorizontal,
 } from "lucide-react";
-import { isCompleted } from "@/data/researchers";
 import { directoryImageSrc } from "@/data/directory-images";
 import { uniLogo, uniShort, uniFit, uniBg } from "@/data/universities";
 import FilterDropdown, { DropdownOption } from "@/components/FilterDropdown";
@@ -56,6 +55,14 @@ type Researcher = {
   github: string;
   interview: string;
 };
+
+// Alphabetical by name, ignoring academic titles such as "Dr." or
+// "Assoc. Prof. Ir. Ts. Dr." so they don't bunch everyone under A, D or P.
+const TITLE = /^(?:(?:assoc\.?|asst\.?|prof\.?|dr\.?|ir\.?|ts\.?)\s+)+/i;
+
+function sortName(name: string) {
+  return name.replace(TITLE, "");
+}
 
 function initials(name: string) {
   const parts = name
@@ -136,15 +143,7 @@ export default function ResearcherGrid({
         const matchesField = field === ALL || (r.field || []).includes(field);
         return matchesQuery && matchesUni && matchesLevel && matchesField;
       })
-      // Completed profiles (with a "Read interview" page) float to the top;
-      // otherwise keep the original data order (stable via index tiebreak).
-      .map((r, i) => ({ r, i }))
-      .sort((a, b) => {
-        const ca = isCompleted(a.r) ? 0 : 1;
-        const cb = isCompleted(b.r) ? 0 : 1;
-        return ca - cb || a.i - b.i;
-      })
-      .map(({ r }) => r);
+      .sort((a, b) => sortName(a.name).localeCompare(sortName(b.name)));
   }, [query, uni, level, field, researchers]);
 
   const anyFilter = uni !== ALL || level !== ALL || field !== ALL || !!query;

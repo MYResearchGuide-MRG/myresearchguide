@@ -36,6 +36,13 @@ export const universities = {
   "Tsung-Dao Lee Institute": { short: "TDLI" },
   "Ohio State University": { short: "Ohio State" },
   "Max Planck Institute for Astronomy": { short: "MPIA" },
+  "A.I. System Research Co. Ltd.": { short: "A.I. System Research" },
+  "Monash University": { short: "Monash" },
+  "HKUST (Guangzhou)": { short: "HKUST (GZ)" },
+  "Wrynx Inc": { short: "Wrynx" },
+  "Case Western Reserve University": { short: "CWRU" },
+  "Universiti Tunku Abdul Rahman": { logo: "/brands/organisations/utar.png", short: "UTAR" },
+  "Universiti Malaysia Sabah": { short: "UMS" },
 };
 
 // Logo path for a university name, or null if we don't have one.
