@@ -29,6 +29,7 @@ type Org = {
   logo: string;
   description: string;
   link: string;
+  linkLabel?: string;
   logoFit?: "cover" | "contain"; // "cover" fills the whole circle
   logoPad?: string; // tailwind padding class for "contain" logos (default !p-5)
 };
@@ -79,6 +80,33 @@ const partners: Org[] = [
     link: "https://www.aisea.builders/en",
     logoFit: "cover", // gradient tile fills the circle
   },
+  {
+    name: "Sunway Robotics Club",
+    logo: "/brands/organisations/sunway-robotics.webp",
+    description:
+      "A student-led club at Sunway University helping students learn robotics through practical workshops, technical talks and hands-on projects.",
+    link: "https://www.instagram.com/sunwayrobotics/",
+    linkLabel: "Visit Instagram",
+    logoPad: "!p-1",
+  },
+  {
+    name: "Malaya Aerospace and Rocketry (MARC)",
+    logo: "/brands/organisations/marc.webp",
+    description:
+      "A student-led aerospace and rocketry team at Universiti Malaya, giving students hands-on experience in designing, building and testing high-powered rockets.",
+    link: "https://www.linkedin.com/company/malaya-aerospace-and-rocketry/",
+    linkLabel: "Visit LinkedIn",
+    logoFit: "cover",
+  },
+  {
+    name: "IMechE APU Student Chapter",
+    logo: "/brands/organisations/imeche-apu.webp",
+    description:
+      "The Institution of Mechanical Engineers student chapter at APU, connecting students with the engineering profession through technical workshops, competitions and industry activities.",
+    link: "https://www.instagram.com/imecheapu/",
+    linkLabel: "Visit Instagram",
+    logoFit: "cover",
+  },
 ];
 
 // Gold-tier sponsors. Platinum tier removed for now.
@@ -125,7 +153,8 @@ function OrgLogo({ org, sponsor = false }: { org: Org; sponsor?: boolean }) {
 }
 
 function VisitLink({ org }: { org: Org }) {
-  return <a className={styles.visit} href={org.link} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${org.name} website`}><span>Visit website</span><ArrowUpRight size={16} aria-hidden="true" /></a>;
+  const label = org.linkLabel ?? "Visit website";
+  return <a className={styles.visit} href={org.link} target="_blank" rel="noopener noreferrer" aria-label={`${label}: ${org.name}`}><span>{label}</span><ArrowUpRight size={16} aria-hidden="true" /></a>;
 }
 
 function PartnerCarousel({ items, prefersReducedMotion }: { items: Org[]; prefersReducedMotion: boolean }) {
