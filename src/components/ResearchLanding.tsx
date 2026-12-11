@@ -3,26 +3,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Geist, Newsreader } from "next/font/google";
-import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { HANDBOOK_URL } from "@/data/handbook-preview";
 import AskAiButton from "./AskAiButton";
 import ResearcherCount from "./ResearcherCount";
 import { useHydrationSafeReducedMotion } from "./ui/use-hydration-safe-reduced-motion";
 import styles from "./ResearchLanding.module.css";
-
-const geist = Geist({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  display: "swap",
-});
 
 const MYSSP_URL = "https://myssp.myresearchguide.org/";
 const DISCORD_URL = "https://discord.gg/V5mRRsa2QS";
@@ -57,32 +43,28 @@ const HANDBOOK_FEATURES = [
 
 const DESTINATIONS = [
   {
-    n: "01",
     href: MYSSP_URL,
     external: true,
     title: "Programme",
-    copy: "Malaysia’s 1st STEM research programme for pre-university students.",
+    copy: "Research mentorship for pre-university students.",
   },
   {
-    n: "02",
     href: HANDBOOK_URL,
     external: true,
     title: "Handbook",
-    copy: "Malaysia’s 1st Guide to STEM Research, written by student researchers and proofread by experienced Malaysian researchers.",
+    copy: "A practical guide to your first research project.",
   },
   {
-    n: "03",
     href: "/researchers",
     external: false,
     title: "Researchers",
-    copy: "Meet Malaysian researchers from top institutions and research labs around the world.",
+    copy: "Meet Malaysians doing research around the world.",
   },
   {
-    n: "04",
     href: DISCORD_URL,
     external: true,
     title: "Community",
-    copy: "Curious about STEM research? Find your community.",
+    copy: "Ask questions. Find people who share your curiosity.",
   },
 ] as const;
 
@@ -169,7 +151,7 @@ function Field({
         ? Math.min(width * 0.072, 34)
         : Math.min(width * 0.038, 42);
       const originX = width * (mobile ? 0.5 : 0.68);
-      const originY = height * (mobile ? 0.58 : 0.5);
+      const originY = height * (mobile ? 0.76 : 0.5);
       const probeX = Math.sin(t * 0.35) * 220;
       const probeY = Math.cos(t * 0.27) * 110;
 
@@ -200,8 +182,8 @@ function Field({
         const heat = Math.max(a.heat, b.heat);
         ctx.strokeStyle =
           heat > 0.18
-            ? `rgba(255, 94, 26, ${0.12 + heat * 0.55})`
-            : `rgba(214, 206, 194, ${0.06 + (a.depth + b.depth - 1.2) * 0.08})`;
+            ? `rgba(255, 255, 255, ${0.12 + heat * 0.55})`
+            : `rgba(214, 214, 214, ${0.06 + (a.depth + b.depth - 1.2) * 0.08})`;
         ctx.beginPath();
         ctx.moveTo(a.px, a.py);
         ctx.lineTo(b.px, b.py);
@@ -209,11 +191,11 @@ function Field({
       }
 
       for (const p of projected) {
-        const orange = p.heat > 0.12;
-        ctx.fillStyle = orange
-          ? `rgba(255, 94, 26, ${0.35 + p.heat * 0.65})`
-          : `rgba(236, 229, 218, ${0.18 + p.depth * 0.28})`;
-        const size = (orange ? 2.4 : 1.35) * p.depth;
+        const highlighted = p.heat > 0.12;
+        ctx.fillStyle = highlighted
+          ? `rgba(255, 255, 255, ${0.35 + p.heat * 0.65})`
+          : `rgba(230, 230, 230, ${0.18 + p.depth * 0.28})`;
+        const size = (highlighted ? 2.4 : 1.35) * p.depth;
         ctx.fillRect(p.px, p.py, size, size);
       }
     };
@@ -301,42 +283,33 @@ function DiscordMark() {
 export default function ResearchLanding() {
   const reduceMotion = useHydrationSafeReducedMotion();
   const [paused, setPaused] = useState(false);
-  const { scrollY } = useScroll();
-  const visualY = useTransform(
-    scrollY,
-    [0, 800],
-    reduceMotion ? [0, 0] : [0, 160],
-  );
 
   const animate = !paused && !reduceMotion;
   const toggle = useCallback(() => setPaused((value) => !value), []);
 
   return (
-    <div className={`${geist.className} ${styles.landing}`}>
+    <div className={styles.landing}>
       <section className={styles.hero} aria-labelledby="research-hero-title">
-        <motion.div
+        <div
           id="research-field"
           className={styles.visual}
-          style={{ y: visualY }}
           aria-hidden="true"
         >
           <Field animate={animate} paused={paused || reduceMotion} />
-        </motion.div>
+        </div>
         <div className={styles.shade} aria-hidden="true" />
 
         <div className={styles.heroCopy}>
           <h1
             id="research-hero-title"
-            className={`${newsreader.className} ${styles.title}`}
+            className={styles.title}
           >
-            <span>Malaysia&apos;s #1 Guide to</span>
-            <span className={styles.emphasis}>STEM Research.</span>
+            <span>Your start in</span>
+            <span>STEM research.</span>
           </h1>
           <p className={styles.lede}>
-            MYResearchGuide is a free, beginner-friendly platform that helps
-            Malaysian students start and grow in STEM research with practical
-            steps, researcher insight, and a community built by Malaysians for
-            Malaysians.
+            Free guides, research mentorship and a community for Malaysian
+            students. Start with a question. See where it takes you.
           </p>
           <div className={styles.actions}>
             <a
@@ -353,7 +326,7 @@ export default function ResearchLanding() {
               rel="noopener noreferrer"
               className={styles.secondary}
             >
-              Our Research Handbook <ArrowUpRight size={17} aria-hidden="true" />
+              Read the handbook <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </div>
           <div className={styles.ask}>
@@ -383,9 +356,8 @@ export default function ResearchLanding() {
         {DESTINATIONS.map((item) => {
           const body = (
             <>
-              <span className={styles.indexNum}>{item.n}</span>
               <span className={styles.indexBody}>
-                <span className={`${newsreader.className} ${styles.indexTitle}`}>
+                <span className={styles.indexTitle}>
                   {item.title}
                   <ArrowUpRight size={22} aria-hidden="true" />
                 </span>
@@ -395,7 +367,7 @@ export default function ResearchLanding() {
           );
           return item.external ? (
             <a
-              key={item.n}
+              key={item.title}
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
@@ -404,7 +376,7 @@ export default function ResearchLanding() {
               {body}
             </a>
           ) : (
-            <Link key={item.n} href={item.href} className={styles.indexLink}>
+            <Link key={item.title} href={item.href} className={styles.indexLink}>
               {body}
             </Link>
           );
@@ -416,27 +388,20 @@ export default function ResearchLanding() {
         className={styles.section}
         aria-labelledby="myssp-heading"
       >
-        <p className={styles.kicker}>Programme</p>
         <h2
           id="myssp-heading"
-          className={`${newsreader.className} ${styles.heading}`}
+          className={styles.heading}
         >
-          The Malaysia Science Scholar’s Programme{" "}
-          <span className={styles.soft}>(MYSSP)</span>
+          Research with a mentor.
         </h2>
         <div className={styles.split}>
           <p className={styles.lead}>
-            Malaysia’s 1st STEM research programme for pre-university students.
+            The Malaysia Science Scholar’s Programme (MYSSP)
           </p>
           <div>
             <p className={styles.body}>
-              An 8-week free research mentorship programme pairing students with
-              experienced researchers from Cambridge, NUS, Warwick and more under
-              a selection of STEM-based projects.
-            </p>
-            <p className={styles.body}>
-              Exclusively for the best of the best in STEM, with selection driven
-              by merit rather than diversity for diversity’s sake.
+              Eight weeks of free STEM research mentorship for pre-university
+              students, with researchers from Cambridge, NUS, Warwick and more.
             </p>
             <a
               className={styles.primary}
@@ -455,35 +420,31 @@ export default function ResearchLanding() {
         className={styles.section}
         aria-labelledby="handbook-heading"
       >
-        <p className={styles.kicker}>Handbook</p>
         <h2
           id="handbook-heading"
-          className={`${newsreader.className} ${styles.heading}`}
+          className={styles.heading}
         >
-          The MYResearchGuide Handbook
+          A guide to getting started.
         </h2>
         <div className={styles.split}>
           <div>
-            <p className={styles.lead}>Malaysia&apos;s 1st Guide to STEM Research</p>
+            <p className={styles.lead}>The MYResearchGuide Handbook</p>
             <p className={styles.body}>
-              Written and curated by student researchers with years of STEM
-              research experience in Malaysia. Proofread by 10+ experienced
+              From choosing a question to sharing your findings. Written by
+              student researchers and reviewed by more than 10 experienced
               Malaysian researchers.
             </p>
           </div>
-          <ol className={styles.chapters}>
-            {HANDBOOK_FEATURES.map((item, index) => (
+          <ul className={styles.chapters} role="list">
+            {HANDBOOK_FEATURES.map((item) => (
               <li key={item.id}>
-                <span className={styles.chapterNum}>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
                 <div>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
                 </div>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
         <div className={styles.stills} aria-hidden="true">
           {HANDBOOK_FEATURES.map((item) => (
@@ -513,16 +474,14 @@ export default function ResearchLanding() {
         className={styles.section}
         aria-labelledby="community-heading"
       >
-        <p className={styles.kicker}>Researchers</p>
         <h2
           id="community-heading"
-          className={`${newsreader.className} ${styles.heading}`}
+          className={styles.heading}
         >
-          Our Community
+          You don&apos;t have to start alone.
         </h2>
         <p className={styles.lead}>
-          MYResearchGuide is crafted in collaboration with Malaysian researchers
-          all across the world.
+          Learn alongside Malaysian researchers around the world.
         </p>
         <div className={styles.stat}>
           <ResearcherCount />
@@ -534,11 +493,10 @@ export default function ResearchLanding() {
           </p>
         </div>
         <h3 id="community-invitation-heading" className={styles.invite}>
-          Want to be part of our community?
+          Find your people.
         </h3>
         <p className={styles.body}>
-          Curious about STEM research?
-          <span className={styles.emphasisInline}> Find your community.</span>
+          Share a question, meet a researcher or join the conversation.
         </p>
         <div className={styles.actions}>
           <a
