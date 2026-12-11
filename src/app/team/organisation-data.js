@@ -81,7 +81,6 @@ export const people = [
     links: [
       { label: "Website", url: "https://undivisible.dev/" },
       { label: "GitHub", url: "https://github.com/undivisible" },
-      { label: "Software Corporation", url: "https://tsc.hk/" },
       { label: "LinkedIn", url: "https://www.linkedin.com/in/ihatemaxcarter/" },
       { label: "Instagram", url: "https://www.instagram.com/ihatemaxcarter/" },
       { label: "X", url: "https://x.com/ihatemaxcarter" },
