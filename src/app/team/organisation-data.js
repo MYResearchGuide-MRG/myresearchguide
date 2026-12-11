@@ -72,6 +72,22 @@ export const people = [
     ],
   },
   {
+    id: "max-carter-kei-ming-sze",
+    name: "Max Carter Kei Ming Sze",
+    title: "Technical Director",
+    tier: "director",
+    departments: ["tech"],
+    image: "/profile/team/max-carter-kei-ming-sze.webp",
+    links: [
+      { label: "Website", url: "https://undivisible.dev/" },
+      { label: "GitHub", url: "https://github.com/undivisible" },
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/ihatemaxcarter/" },
+      { label: "Instagram", url: "https://www.instagram.com/ihatemaxcarter/" },
+      { label: "X", url: "https://x.com/ihatemaxcarter" },
+      { label: "Email", url: "mailto:max@tsc.hk" },
+    ],
+  },
+  {
     id: "ernest-tan-yong-xin",
     name: "Ernest Tan Yong Xin",
     title: "Tech Member",
@@ -139,6 +155,7 @@ export const departments = [
     id: "tech",
     name: "Tech",
     icon: "code",
+    directorId: "max-carter-kei-ming-sze",
     memberIds: ["fathy-rashad", "ernest-tan-yong-xin", "janelle-tan-en-xin"],
   },
   {
