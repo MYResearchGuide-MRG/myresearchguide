@@ -1,0 +1,14 @@
+{
+  "name": "mrg-discord-notes-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bun test",
+    "check": "tsc --noEmit",
+    "register": "bun --env-file-if-exists=.env scripts/register.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "typescript": "^5.9.3"
+  }
+}
