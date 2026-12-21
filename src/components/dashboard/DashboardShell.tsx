@@ -25,15 +25,6 @@ export default function DashboardShell({
 }) {
   const pathname = usePathname();
 
-  const section =
-    pathname === "/dashboard"
-      ? "Profile"
-      : pathname.startsWith("/dashboard/articles")
-        ? "Articles"
-        : pathname.startsWith("/dashboard/admin")
-          ? "Admin"
-          : "";
-
   // "/dashboard" needs an exact match (its prefix also matches every other
   // route); the rest are prefix matches so sub-pages keep their pill lit.
   const navLinks = [
@@ -46,6 +37,11 @@ export default function DashboardShell({
     ...(profile.role === "admin"
       ? [
           {
+            href: "/dashboard/knowledge",
+            label: "Knowledge",
+            active: pathname.startsWith("/dashboard/knowledge"),
+          },
+          {
             href: "/dashboard/admin",
             label: "Admin",
             active: pathname.startsWith("/dashboard/admin"),
@@ -54,6 +50,7 @@ export default function DashboardShell({
       : []),
   ];
 
+  const section = navLinks.find((link) => link.active)?.label;
   const initial = (profile.name ?? "").trim().charAt(0).toUpperCase() || "?";
 
   return (
@@ -96,10 +93,10 @@ export default function DashboardShell({
             ))}
           </nav>
 
-          <div className="!flex !items-center !gap-4">
+          <div className="!flex !items-center !gap-2 lg:!gap-4">
             <Link
               href="/"
-              className={`${inactivePill} !hidden md:!inline-block`}
+              className={`${inactivePill} !inline-block max-lg:!px-1`}
             >
               View site
             </Link>
@@ -120,7 +117,7 @@ export default function DashboardShell({
           </div>
         </div>
 
-        <div className="md:!hidden !flex !items-center !gap-1 !overflow-x-auto !px-4 !py-2 !border-t !border-zinc-800/60 !no-scrollbar">
+        <div className="md:!hidden !flex !items-center !gap-1 !overflow-x-auto !whitespace-nowrap !px-2 !py-2 !border-t !border-zinc-800/60 !no-scrollbar">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -130,9 +127,6 @@ export default function DashboardShell({
               {link.label}
             </Link>
           ))}
-          <Link href="/" className={inactivePill}>
-            View site
-          </Link>
         </div>
       </header>
 
