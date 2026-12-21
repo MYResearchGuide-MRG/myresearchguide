@@ -1,0 +1,11 @@
+{
+  "name": "mrg-discord-notes",
+  "main": "src/index.ts",
+  // The newest date the locally installed wrangler can run; raise it after upgrading wrangler.
+  "compatibility_date": "2026-06-23",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true }
+  }
+}
