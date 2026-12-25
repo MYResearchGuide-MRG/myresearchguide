@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { MYSSP_URL } from "@/data/myssp";
 import { ArrowUpRight, Instagram, Linkedin, Mail } from "lucide-react";
 import styles from "./Foot.module.css";
 
@@ -62,7 +63,7 @@ const linkGroups = [
         label: "Research Handbook",
         href: "https://myresearchguide.notion.site/MYResearchGuide-2ef8941036278000abe7de2f682a4414",
       },
-      { label: "MYSSP", href: "https://myssp.myresearchguide.org/" },
+      { label: "MYSSP", href: MYSSP_URL },
       {
         label: "MYSSP Resources",
         href: "https://myssp.myresearchguide.org/#/resources",
@@ -140,7 +141,7 @@ export default function Foot() {
                     {href.startsWith("/") ? (
                       <Link href={href}>{label}</Link>
                     ) : (
-                      <a href={href} target="_blank" rel="noopener noreferrer">
+                      <a href={href} target={href === MYSSP_URL ? undefined : "_blank"} rel="noopener noreferrer">
                         {label}
                         <ArrowUpRight size={12} aria-hidden="true" />
                       </a>

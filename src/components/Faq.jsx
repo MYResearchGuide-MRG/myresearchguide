@@ -5,6 +5,7 @@ import { Geist } from "next/font/google";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { HANDBOOK_URL } from "@/data/handbook-preview";
+import { MYSSP_URL } from "@/data/myssp";
 import styles from "./Faq.module.css";
 
 const geist = Geist({ subsets: ["latin"], weight: ["400", "500"], display: "swap" });
@@ -20,7 +21,7 @@ const questions = [
   },
   {
     id: "start", question: "How can I use MYResearchGuide?",
-    answer: <>Start with our <a href={HANDBOOK_URL} target="_blank" rel="noopener noreferrer">research handbook</a> on Notion. It covers the basics, from choosing a topic and contacting researchers to writing and publishing. Check out the <a href="https://myssp.myresearchguide.org/" target="_blank" rel="noopener noreferrer">Malaysia Science Scholar’s Programme (MYSSP)</a> too.</>,
+    answer: <>Start with our <a href={HANDBOOK_URL} target="_blank" rel="noopener noreferrer">research handbook</a> on Notion. It covers the basics, from choosing a topic and contacting researchers to writing and publishing. Check out the <a href={MYSSP_URL}>Malaysia Science Scholar’s Programme (MYSSP)</a> too.</>,
   },
   {
     id: "updates", question: "How can I stay updated with MYResearchGuide?",

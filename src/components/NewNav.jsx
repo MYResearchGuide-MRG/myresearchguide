@@ -127,13 +127,14 @@ export default function Nav() {
           data-floating={scrolled || isOpen}
         >
           <div className={styles.bar}>
-            <Link href="/" className={styles.brand} onClick={closeMenu} aria-label="MYResearchGuide home">
+            <Link data-morph="brand" href="/" className={styles.brand} onClick={closeMenu} aria-label="MYResearchGuide home">
               <img src="/MRG1W.png" alt="MYResearchGuide" width={750} height={107} />
             </Link>
 
             <nav className={styles.desktopLinks} aria-label="Main navigation">
-              {navLinks.map((link) => (
+              {navLinks.map((link, index) => (
                 <Link
+                  data-morph={`nav-${index}`}
                   key={link.href}
                   href={link.href}
                   aria-current={isActive(link.href) ? "page" : undefined}
@@ -144,7 +145,7 @@ export default function Nav() {
               ))}
             </nav>
 
-            <div className={styles.actions}>
+            <div data-morph="account" className={styles.actions}>
               <div className={styles.desktopActions}>
                 <NavCta
                   href={DISCORD_URL}

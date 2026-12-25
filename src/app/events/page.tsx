@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { ArrowUpRight } from "lucide-react";
 import ArticleCard, { type ArticleSummary } from "./ArticleCard";
 
-const MYSSP_URL = "https://myssp.myresearchguide.org";
+import { MYSSP_URL } from "@/data/myssp";
 
 export const metadata = {
   title: "Events | MYResearchGuide",
@@ -49,8 +49,6 @@ export default async function EventsPage() {
         {/* Featured: MYSSP */}
         <a
           href={MYSSP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
           className="!group !block !max-w-3xl !mx-auto !mb-16 !rounded-2xl !border !border-white/10 !bg-white/[0.03] hover:!bg-white/[0.06] hover:!border-white/20 !transition-colors !p-6 md:!p-10 !no-underline"
         >
           <span className="!inline-block !rounded-full !border !border-white/20 !px-3 !py-1 !text-[11px] !font-semibold !uppercase !tracking-[0.14em] !text-zinc-300 !mb-5">
