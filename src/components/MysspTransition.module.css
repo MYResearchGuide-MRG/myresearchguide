@@ -1,0 +1,125 @@
+.scene:not([hidden]) {
+  --header: 62px;
+  --gap: 12px;
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--header);
+  text-align: center;
+  color: white;
+  font: 14px/1.5 var(--font-site-sans), sans-serif;
+  touch-action: none;
+}
+
+.film {
+  position: absolute;
+  inset: 0;
+  background: #121212;
+  z-index: -1;
+}
+.film::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: inset(calc(var(--header) + var(--gap)) var(--gap) var(--gap) round 16px);
+  background:
+    radial-gradient(ellipse at center, #080507ec, #0b050994 42%, transparent 84%),
+    radial-gradient(circle, transparent 1px, #15040a 1.8px) 0 0 / 5px 5px,
+    #15040a url('/media/library.webp') center / cover;
+}
+.bar {
+  position: absolute;
+  top: 1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - 2 * var(--gap)), 90rem);
+  height: var(--header);
+  padding-inline: calc(var(--gap) + 1px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  font-weight: 500;
+}
+.brand {
+  width: 145px;
+  height: 36px;
+  background: url('/myssp/myssp-full.png') left center / contain no-repeat;
+}
+.links, .links span, .account, .account span, .corner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.links { gap: 24px; color: #a3a3a3; }
+.account { grid-column: 3; justify-self: end; gap: 10px; }
+.account span {
+  background: white;
+  color: #080808;
+  border-radius: 7px;
+  font-size: 13px;
+  height: 40px;
+  padding: 0 15px;
+  white-space: nowrap;
+}
+.account > svg { margin-inline: 11px; }
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100svh - var(--header));
+  padding: calc(64px + var(--gap)) calc(20px + var(--gap));
+}
+.line {
+  font-size: clamp(2.375rem, 4.7vw, 4.5rem);
+  line-height: 1.16;
+  font-weight: 500;
+  letter-spacing: -0.055em;
+}
+.line i { display: inline-block; font-style: normal; }
+.line:nth-child(2) { color: #a8a8a8; }
+.lede {
+  max-width: 34rem;
+  margin-top: 28px;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #d4d4d4;
+  text-wrap: balance;
+}
+.apply {
+  margin-top: 28px;
+  width: min(100%, 240px);
+  height: 44px;
+  border-radius: 8px;
+  background: white;
+  color: #111;
+  font-weight: 500;
+  line-height: 44px;
+  opacity: .75;
+}
+.apply + .apply {
+  margin-top: 12px;
+  color: white;
+  background: rgb(12 12 12 / 85%);
+  border: 1px solid #454545;
+}
+.note { margin-top: 20px; color: #d4d4d4; }
+.note u { color: white; text-underline-offset: 3px; }
+.corner { position: absolute; inset: auto calc(16px + var(--gap)) calc(16px + var(--gap)); color: #d4d4d4; }
+.corner svg:last-child { margin-left: auto; width: 44px; height: 44px; padding: 13px; border-radius: 50%; border: 1px solid #ffffff4d; background: #0006; }
+@media (min-width: 640px) {
+  .scene:not([hidden]) { --header: 70px; --gap: 24px; }
+  .brand { width: 161px; height: 40px; }
+  .lede { font-size: 1.125rem; }
+}
+@media (max-width: 1023px) {
+  .links { display: none; }
+  .bar { grid-template-columns: 1fr auto auto; }
+}
+@media (min-width: 1024px) { .account > svg { display: none; } }
+@media (max-width: 380px) {
+  .brand { width: 36px; background-image: url('/myssp/myssp-icon.png'); }
+  .account span { padding-inline: 11px; gap: 5px; }
+}

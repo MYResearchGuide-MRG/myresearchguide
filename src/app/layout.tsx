@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import MysspTransition from "@/components/MysspTransition";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -48,6 +49,7 @@ export default function RootLayout({
       </head>
       <body id="app" className={`${inter.className} ${inter.variable}`} suppressHydrationWarning>
         {children}
+        <MysspTransition />
       </body>
       <GoogleAnalytics gaId="G-MQSLLXRJCJ" />
     </html>

@@ -1,5 +1,6 @@
 import { Geist } from "next/font/google";
 import { ArrowUpRight } from "lucide-react";
+import { MYSSP_URL } from "@/data/myssp";
 import MysspNetworkGraphic from "./MysspNetworkGraphic";
 import styles from "./MysspSection.module.css";
 
@@ -23,7 +24,7 @@ export default function MysspSection() {
             <p className={styles.selection}>
               Exclusively for the best of the best in STEM, with selection driven by merit rather than diversity for diversity’s sake.
             </p>
-            <a className={styles.link} href="https://myssp.myresearchguide.org/" target="_blank" rel="noopener noreferrer">
+            <a className={styles.link} href={MYSSP_URL}>
               Explore MYSSP <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </div>

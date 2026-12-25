@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { HANDBOOK_URL } from "@/data/handbook-preview";
+import { MYSSP_URL } from "@/data/myssp";
 import { useHydrationSafeReducedMotion } from "./ui/use-hydration-safe-reduced-motion";
 import AskAiButton from "./AskAiButton";
 import styles from "./ScienceHero.module.css";
@@ -123,10 +124,10 @@ export default function ScienceHero() {
 
       <div className={styles.content}>
         <h1 id="science-hero-title" className={styles.title}>
-          <span>Malaysia&apos;s #1 Guide to</span>
-          <span className={styles.colourLoop}>STEM Research.</span>
+          <span data-morph="first">Malaysia&apos;s #1 Guide to</span>
+          <span data-morph="second" className={styles.colourLoop}>STEM Research.</span>
         </h1>
-        <p className={styles.description}>
+        <p data-morph="description" className={styles.description}>
           MYResearchGuide is a free, beginner-friendly platform that helps
           Malaysian students start and grow in STEM research with practical
           steps, researcher insight, and a community built by Malaysians for
@@ -134,14 +135,14 @@ export default function ScienceHero() {
         </p>
         <div className={styles.actions}>
           <a
-            href="https://myssp.myresearchguide.org/"
-            target="_blank"
-            rel="noopener noreferrer"
+            data-morph="student"
+            href={MYSSP_URL}
             className={styles.primary}
           >
             Explore MYSSP <ArrowUpRight size={17} aria-hidden="true" />
           </a>
           <a
+            data-morph="mentor"
             href={HANDBOOK_URL}
             target="_blank"
             rel="noopener noreferrer"
