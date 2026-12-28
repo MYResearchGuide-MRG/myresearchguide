@@ -3,6 +3,7 @@
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { useHydrationSafeReducedMotion } from "./ui/use-hydration-safe-reduced-motion";
+import { useNearViewport } from "./ui/use-near-viewport";
 import styles from "./Community.module.css";
 
 const TAU = Math.PI * 2;
@@ -55,6 +56,11 @@ function paintGlobe(ctx: CanvasRenderingContext2D, mask: ImageData, longitude: n
       const distance = x * x + y * y;
       if (distance >= 1) continue;
       const z = Math.sqrt(1 - distance);
+      const threshold = (SCREEN[(row % 4) * 4 + (col % 4)] + 0.5) / 16;
+      const lighting = Math.max(0, -x * 0.3 + y * 0.25 + z * 0.8);
+      const landDensity = 0.42 + lighting * 0.43;
+      // Skip projection when neither land nor a grid line could light this dot.
+      if (threshold >= Math.max(landDensity, 0.52)) continue;
       const lat = Math.asin(clamp(y * cosTilt + z * sinTilt, -1, 1));
       const lon = Math.atan2(x, z * cosTilt - y * sinTilt) + longitude;
       const u = ((lon / TAU + 0.5) % 1 + 1) % 1;
@@ -63,11 +69,10 @@ function paintGlobe(ctx: CanvasRenderingContext2D, mask: ImageData, longitude: n
       const land = mask.data[index] > 128;
       const meridian = Math.abs(Math.sin(lon * 6)) < 0.075;
       const parallel = Math.abs(Math.sin(lat * 6)) < 0.06;
-      const lighting = Math.max(0, -x * 0.3 + y * 0.25 + z * 0.8);
-      let density = land ? 0.42 + lighting * 0.43 : 0;
+      let density = land ? landDensity : 0;
       if (meridian || parallel) density = Math.max(density, 0.52);
       if (z < 0.16) density = Math.max(density, 0.52);
-      if (density <= (SCREEN[(row % 4) * 4 + (col % 4)] + 0.5) / 16) continue;
+      if (density <= threshold) continue;
       ctx.rect(px - 0.7, py - 0.7, 1.4, 1.4);
     }
   }
@@ -107,6 +112,7 @@ export default function PixelCommunityGlobe() {
   const syncRef = useRef<(() => void) | null>(null);
   const drawRef = useRef<(() => void) | null>(null);
   const reducedMotion = useHydrationSafeReducedMotion();
+  const entered = useNearViewport(canvasRef);
   const [ready, setReady] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
@@ -135,6 +141,7 @@ export default function PixelCommunityGlobe() {
   }, []);
 
   useEffect(() => {
+    if (!entered) return;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
@@ -296,7 +303,7 @@ export default function PixelCommunityGlobe() {
       resumeTimerRef.current = null;
       interactingRef.current = false;
     };
-  }, [reducedMotion, resumeAfterInteraction]);
+  }, [entered, reducedMotion, resumeAfterInteraction]);
 
   function selectLocation(index: number) {
     beginInteraction();
@@ -405,7 +412,7 @@ export default function PixelCommunityGlobe() {
             aria-pressed={selected === index}
             onClick={() => selectLocation(index)}
           >
-            <img src={`/graphics/flags/${location.flag}.png`} alt="" width={20} height={14} draggable={false} />
+            <img src={`/graphics/flags/${location.flag}.png`} alt="" width={20} height={14} loading="lazy" draggable={false} />
             <span className={styles.countryName}>{location.name}</span>
             <span className={styles.countryNameCompact} aria-hidden="true">{location.flag === "gb" ? "UK" : location.flag === "us" ? "USA" : location.name}</span>
           </button>

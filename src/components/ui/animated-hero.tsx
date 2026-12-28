@@ -33,7 +33,7 @@ function Hero() {
                 : { duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.25 }
             }
           >
-            MYResearchGuide is a free, beginner-friendly platform that helps
+            MYResearchGuide is a beginner-friendly platform that helps
             Malaysian students start and grow in STEM research with practical
             steps, researcher insight, and a community built by
             Malaysians for Malaysians.

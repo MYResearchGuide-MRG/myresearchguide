@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { SquareArrowOutUpRight, X } from "lucide-react";
+import { MYSSP_DESCRIPTION } from "@/data/myssp";
 import { useHydrationSafeReducedMotion } from "@/components/ui/use-hydration-safe-reduced-motion";
 
 // Where the "Take a look" button sends people.
@@ -10,8 +11,6 @@ const MYSSP_URL = "https://myssp.myresearchguide.org";
 
 // Banner copy — edit here.
 const BANNER_TITLE = "The MYSSP programme is officially released.";
-const BANNER_SUB =
-  "Check out Malaysia's 1st STEM research mentorship programme.";
 
 // Dismissal is per browser session: closing the banner keeps it gone while the
 // visitor keeps browsing, but it returns the next time they open the browser.
@@ -34,7 +33,9 @@ const AnnouncementBanner = () => {
     } catch {
       // Private mode / storage blocked — just show the banner.
     }
-    if (!dismissed) setVisible(true);
+    if (dismissed) return;
+    const frame = requestAnimationFrame(() => setVisible(true));
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   // Track the fixed navbar's height so the banner always sits flush underneath
@@ -66,10 +67,7 @@ const AnnouncementBanner = () => {
   // right amount of room (the banner itself is fixed, so it has no flow height).
   useEffect(() => {
     const el = bannerRef.current;
-    if (!visible || !el) {
-      setBannerHeight(0);
-      return;
-    }
+    if (!visible || !el) return;
 
     const update = () => setBannerHeight(el.getBoundingClientRect().height);
     update();
@@ -140,7 +138,7 @@ const AnnouncementBanner = () => {
                 </span>
                 <span className="!hidden md:!inline !align-middle">
                   {" "}
-                  {BANNER_SUB}
+                  {MYSSP_DESCRIPTION}
                 </span>
               </p>
 

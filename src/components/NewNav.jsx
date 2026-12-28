@@ -4,20 +4,27 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { supportPages } from "@/data/support";
+import { aboutPages } from "@/data/about";
+import DiscordIcon from "./DiscordIcon";
 import styles from "./NewNav.module.css";
 
 const MAILING_LIST_URL = "https://forms.gle/Sk9JS3kcKe8qw1cU6";
 const DISCORD_URL = "https://discord.gg/V5mRRsa2QS";
-// Match the CSS breakpoint: MRG's logo and links need more room than Maritime's.
-const DESKTOP_QUERY = "(min-width: 1280px)";
+const DESKTOP_QUERY = "(min-width: 1024px)";
+const supportDirectory = { title: "Partners & sponsors", mobileTitle: "Overview", href: "/partner-sponsor" };
 
 const navLinks = [
-  { name: "About Us", href: "/team" },
+  { name: "About Us", href: "/about", options: aboutPages },
   { name: "Researchers", href: "/researchers" },
   // Restore when there are events to share.
   // { name: "Events", href: "/events" },
-  { name: "Partners & Sponsors", href: "/partner-sponsor" },
+  {
+    name: "Partners & Sponsors",
+    href: supportDirectory.href,
+    options: [supportDirectory, ...Object.values(supportPages)],
+  },
   { name: "Contact Us", href: "/contact" },
 ];
 
@@ -27,18 +34,6 @@ function subscribeToScroll(callback) {
 }
 const getScrolled = () => window.scrollY > 30;
 const getServerScrolled = () => false;
-
-const DiscordIcon = ({ size = 18 }) => (
-  <svg
-    viewBox="0 0 256 199"
-    width={size}
-    height={size * (199 / 256)}
-    fill="currentColor"
-    aria-hidden
-  >
-    <path d="M216.856 16.597A208.502 208.502 0 0 0 164.042 0c-2.275 4.113-4.933 9.645-6.766 14.046-19.692-2.961-39.203-2.961-58.533 0-1.832-4.4-4.55-9.933-6.846-14.046a207.809 207.809 0 0 0-52.855 16.638C5.618 67.147-3.443 116.4 1.087 164.956c22.169 16.555 43.653 26.612 64.775 33.193A161.094 161.094 0 0 0 79.735 175.3a136.413 136.413 0 0 1-21.846-10.632 108.636 108.636 0 0 0 5.356-4.237c42.122 19.702 87.89 19.702 129.51 0a131.66 131.66 0 0 0 5.355 4.237 136.07 136.07 0 0 1-21.886 10.653c4.006 8.02 8.638 15.67 13.873 22.848 21.142-6.58 42.646-16.637 64.815-33.213 5.316-56.288-9.08-105.09-38.056-148.36ZM85.474 135.095c-12.645 0-23.015-11.805-23.015-26.18s10.149-26.2 23.015-26.2c12.867 0 23.236 11.804 23.015 26.2.02 14.375-10.148 26.18-23.015 26.18Zm85.051 0c-12.645 0-23.014-11.805-23.014-26.18s10.148-26.2 23.014-26.2c12.867 0 23.236 11.804 23.015 26.2 0 14.375-10.148 26.18-23.015 26.18Z" />
-  </svg>
-);
 
 function NavCta({ href, id, title, tip, primary = false, children }) {
   return (
@@ -60,6 +55,106 @@ function NavCta({ href, id, title, tip, primary = false, children }) {
   );
 }
 
+function NavLinks({ pathname, onNavigate, mobile = false }) {
+  const [openHref, setOpenHref] = useState(null);
+  return navLinks.map(link => (
+    <NavItem key={link.href} link={link} pathname={pathname} mobile={mobile}
+      expanded={openHref === link.href} setOpenHref={setOpenHref} onNavigate={onNavigate} />
+  ));
+}
+
+function NavItem({ link, pathname, onNavigate, mobile, expanded, setOpenHref }) {
+  const group = useRef(null);
+  const toggle = useRef(null);
+  const hoverTimer = useRef(null);
+  const id = `${mobile ? "mobile-" : ""}${link.href.slice(1)}-links`;
+  // A delayed mouseleave from the previous group must not close the next one.
+  const collapse = () => setOpenHref(open => open === link.href ? null : open);
+
+  useEffect(() => () => clearTimeout(hoverTimer.current), []);
+
+  const enter = (event) => {
+    if (mobile || event.pointerType !== "mouse") return;
+    clearTimeout(hoverTimer.current);
+    hoverTimer.current = setTimeout(() => setOpenHref(link.href), 90);
+  };
+  const leave = (event) => {
+    if (mobile || event.pointerType !== "mouse") return;
+    clearTimeout(hoverTimer.current);
+    if (!group.current?.querySelector(":focus-visible")) {
+      hoverTimer.current = setTimeout(collapse, 160);
+    }
+  };
+
+  useEffect(() => {
+    if (!expanded) return;
+    const dismiss = (event) => {
+      if (!group.current?.contains(event.target)) setOpenHref(null);
+    };
+    const escape = (event) => {
+      if (event.key !== "Escape") return;
+      event.stopPropagation();
+      clearTimeout(hoverTimer.current);
+      setOpenHref(null);
+      if (group.current?.contains(document.activeElement)) toggle.current?.focus();
+    };
+    const media = window.matchMedia(DESKTOP_QUERY);
+    const reset = () => setOpenHref(null);
+    if (!mobile) {
+      document.addEventListener("pointerdown", dismiss);
+      document.addEventListener("focusin", dismiss);
+    }
+    document.addEventListener("keydown", escape);
+    media.addEventListener("change", reset);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("keydown", escape);
+      document.removeEventListener("focusin", dismiss);
+      media.removeEventListener("change", reset);
+    };
+  }, [expanded, mobile, setOpenHref]);
+
+  const navigate = () => {
+    clearTimeout(hoverTimer.current);
+    setOpenHref(null);
+    onNavigate();
+  };
+  const current = pathname === link.href ? "page" :
+    link.options?.some(option => option.href === pathname) ? "location" : undefined;
+  const label = (
+    <Link href={link.href} aria-current={current} onClick={navigate}
+      className={mobile ? styles.panelLink : styles.navLink}>
+      {link.name}
+    </Link>
+  );
+  if (!link.options) return label;
+
+  return (
+    <div ref={group} className={styles.disclosure} onPointerEnter={enter} onPointerLeave={leave}
+      onFocus={() => clearTimeout(hoverTimer.current)}>
+      {!mobile && label}
+      <button type="button" ref={toggle} className={mobile ? styles.panelLink : styles.chevron}
+        aria-label={mobile ? undefined : `${link.name} options`} aria-expanded={expanded} aria-controls={id}
+        aria-current={mobile && current && !expanded ? "location" : undefined}
+        onClick={() => {
+          clearTimeout(hoverTimer.current);
+          setOpenHref(expanded ? null : link.href);
+        }}>
+        {mobile && link.name}
+        <ChevronDown size={mobile ? 17 : 14} aria-hidden />
+      </button>
+      <div id={id} className={styles.submenu} hidden={!expanded}>
+        {link.options.map(({ href, title, mobileTitle }) => (
+          <Link key={href} href={href} onClick={navigate} aria-current={pathname === href ? "page" : undefined}>
+            {mobile && mobileTitle ? mobileTitle : title}
+            {!mobile && <ArrowUpRight size={15} aria-hidden />}
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Nav() {
   const [isOpen, setIsOpen] = useState(false);
   const scrolled = useSyncExternalStore(subscribeToScroll, getScrolled, getServerScrolled);
@@ -75,7 +170,7 @@ export default function Nav() {
     const previousGutter = document.documentElement.style.scrollbarGutter;
     document.documentElement.style.scrollbarGutter = "stable";
     document.body.style.overflow = "hidden";
-    panelRef.current?.querySelector("a")?.focus({ preventScroll: true });
+    panelRef.current?.querySelector("a, button")?.focus({ preventScroll: true });
 
     const closeOnOutsideClick = (event) => {
       if (!shellRef.current?.contains(event.target)) setIsOpen(false);
@@ -104,19 +199,20 @@ export default function Nav() {
       if (event.matches) setIsOpen(false);
     };
     document.addEventListener("pointerdown", closeOnOutsideClick);
-    document.addEventListener("keydown", handleKeyDown);
+    // Let nested disclosures handle Escape before the mobile panel does.
+    window.addEventListener("keydown", handleKeyDown);
     desktop.addEventListener("change", closeOnDesktop);
     return () => {
       document.body.style.overflow = previousOverflow;
       document.documentElement.style.scrollbarGutter = previousGutter;
       document.removeEventListener("pointerdown", closeOnOutsideClick);
-      document.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("keydown", handleKeyDown);
       desktop.removeEventListener("change", closeOnDesktop);
     };
   }, [isOpen]);
 
-  const isActive = (href) => pathname === href || pathname?.startsWith(`${href}/`);
   const closeMenu = () => setIsOpen(false);
+  const HomeLink = pathname === "/" ? "a" : Link;
 
   return (
     <>
@@ -127,21 +223,12 @@ export default function Nav() {
           data-floating={scrolled || isOpen}
         >
           <div className={styles.bar}>
-            <Link href="/" className={styles.brand} onClick={closeMenu} aria-label="MYResearchGuide home">
+            <HomeLink href={pathname === "/" ? "#home" : "/"} className={styles.brand} onClick={closeMenu} aria-label="MYResearchGuide home">
               <img src="/MRG1W.png" alt="MYResearchGuide" width={750} height={107} />
-            </Link>
+            </HomeLink>
 
             <nav className={styles.desktopLinks} aria-label="Main navigation">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={isActive(link.href) ? "page" : undefined}
-                  className={styles.navLink}
-                >
-                  {link.name}
-                </Link>
-              ))}
+              <NavLinks pathname={pathname} onNavigate={closeMenu} />
             </nav>
 
             <div className={styles.actions}>
@@ -188,17 +275,7 @@ export default function Nav() {
               className={styles.panel}
             >
               <div className={styles.panelLinks}>
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={closeMenu}
-                    aria-current={isActive(link.href) ? "page" : undefined}
-                    className={styles.panelLink}
-                  >
-                    {link.name}
-                  </Link>
-                ))}
+                <NavLinks pathname={pathname} onNavigate={closeMenu} mobile />
               </div>
               <div className={styles.panelActions}>
                 <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" onClick={closeMenu} className={`${styles.cta} ${styles.secondary}`}>

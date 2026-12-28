@@ -1,0 +1,65 @@
+.transition {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  cursor: progress;
+  background: #121212;
+  animation: crossfade 360ms ease-in-out both;
+}
+
+.transition::before {
+  content: "";
+  position: absolute;
+  inset: 15px auto auto 48px;
+  width: 161px;
+  height: 40px;
+  background: url("/brands/myssp-full.webp") left center / contain no-repeat;
+  animation: wordmark 230ms 145ms ease-out both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:has(> .transition) [data-site-nav] {
+    animation: dismiss 145ms ease-in both;
+  }
+}
+
+.panel {
+  position: absolute;
+  inset: 82px 24px 12px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: black;
+  animation: settle 430ms cubic-bezier(.2,.75,.2,1) both;
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #ffffff85 .8px, transparent 1.15px) center / 13px 13px;
+  mask-image: radial-gradient(ellipse at center, transparent 25%, black 72%, transparent);
+  animation: dissolve 860ms ease-out both;
+}
+
+@keyframes crossfade { from { opacity: 0; } }
+@keyframes dismiss { to { opacity: 0; transform: translateY(-4px); } }
+@keyframes wordmark { from { opacity: 0; transform: translateY(5px); } }
+@keyframes settle { from { transform: scale(.972); } }
+@keyframes dissolve {
+  from { opacity: 0; transform: scale(.84); }
+  37% { opacity: .68; }
+  to { opacity: .13; transform: scale(1.12); }
+}
+
+@media (max-width: 639px) {
+  .transition::before { left: 24px; top: 13px; width: 145px; height: 36px; }
+  .panel { inset: 74px 12px 12px; }
+}
+
+@media (max-width: 380px) {
+  .transition::before { width: 33px; background-image: url("/brands/myssp-mark.png"); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transition, .transition::before, .panel, .panel::before { animation: none; }
+}

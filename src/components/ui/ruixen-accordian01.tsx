@@ -72,9 +72,9 @@ const accordionItems: AccordionItemType[] = [
   {
     icon: CircleDollarSign,
     value: "item-5",
-    question: "Is MYResearchGuide free?",
+    question: "How much does MYSSP cost?",
     answer:
-      "MYResearchGuide is a non-profit organisation. All of our provided resources are with no charge - we believe that everyone deserves a chance to pursue and experience their own research journey.",
+      "Check the MYSSP website for your intake or contact our team to ask about fees and what they cover.",
   },
 ];
 

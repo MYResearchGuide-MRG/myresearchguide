@@ -150,8 +150,7 @@ const Cards = () => {
                 </motion.span>
               </h2>
               <p className="!text-[#a1a1a1] !text-lg !mb-8 !leading-relaxed">
-                Stop wasting your money on scam programmes. Pursue real STEM
-                research, with our guide, for free.
+                Use our handbook to plan your first STEM research project.
               </p>
               <div
                 className="!flex !flex-col !gap-2"

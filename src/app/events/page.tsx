@@ -1,5 +1,6 @@
 import NewNav from "@/components/NewNav";
 import Foot from "@/components/Foot";
+import { MYSSP_DESCRIPTION } from "@/data/myssp";
 import { createClient } from "@/lib/supabase/server";
 import { ArrowUpRight } from "lucide-react";
 import ArticleCard, { type ArticleSummary } from "./ArticleCard";
@@ -57,9 +58,11 @@ export default async function EventsPage() {
             Now running
           </span>
           <h2 className="!text-2xl md:!text-4xl !font-semibold !tracking-tight !text-white !leading-tight !mb-4">
-            MYSSP 2026, Malaysia&apos;s 1st STEM Research Programme has
-            officially commenced!
+            MYSSP 2026 has officially commenced!
           </h2>
+          <p className="!mb-4 !text-base !leading-relaxed !text-zinc-300">
+            {MYSSP_DESCRIPTION}
+          </p>
           <span className="!inline-flex !items-center !gap-1.5 !text-sm md:!text-base !font-semibold !text-white group-hover:!underline">
             Visit the MYSSP website
             <ArrowUpRight size={18} aria-hidden />

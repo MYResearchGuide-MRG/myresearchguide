@@ -1,12 +1,12 @@
 .page { font-family: var(--font-site-sans), Arial, sans-serif; }
-.hero { position: relative; display: grid; place-items: center; min-height: clamp(420px, 65svh, 620px); padding: 96px 32px; overflow: hidden; background: var(--site-background); }
+.hero { position: relative; display: grid; place-items: center; min-height: clamp(360px, 54svh, 540px); padding: 96px 32px; overflow: hidden; background: var(--site-background); }
 .heroAtmosphere { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .heroAtmosphere::before { content: ""; position: absolute; inset: -8%; background: radial-gradient(ellipse at 28% 42%, rgb(255 255 255 / 7%), transparent 56%), radial-gradient(ellipse at 78% 60%, rgb(255 255 255 / 4%), transparent 48%); opacity: .65; }
 .heroFade { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: linear-gradient(to bottom, var(--site-background) 0%, transparent 24%, transparent 58%, var(--site-background) 100%); }
 .heroCopy { position: relative; z-index: 10; width: 100%; text-align: center; }
-.heroTitle { margin: 0; font-family: inherit; font-size: clamp(38px, 5.2vw, 72px); font-weight: 500; line-height: 1.1; letter-spacing: -.05em; }
+.heroTitle { margin: 0; font-family: inherit; font-size: var(--title-size); font-weight: 400; line-height: 1.26; letter-spacing: -.025em; }
 .heroTitle > span { display: block; }
-.heroNote { margin: 18px 0 0; color: #999; font-size: clamp(14px, 1.3vw, 18px); line-height: 1.65; text-wrap: balance; }
+.heroNote { margin: 18px 0 0; color: var(--ink-muted); font-family: var(--font-caption); font-size: 14px; line-height: 1.65; text-wrap: balance; }
 @media (prefers-reduced-motion: no-preference) {
   .heroCopy { animation: intro 700ms cubic-bezier(.22,.72,.25,1) both; }
   .heroAtmosphere::before { animation: atmosphere 12s ease-in-out infinite alternate; animation-play-state: paused; }
@@ -16,5 +16,5 @@
 @keyframes intro { from { opacity: .4; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (max-width: 599px) {
   .hero { min-height: 390px; padding: 80px 20px; }
-  .heroTitle { font-size: clamp(34px, 7.5vw, 44px); }
+  .heroTitle { font-size: var(--title-size); }
 }

@@ -1,10 +1,6 @@
-import posthog from "posthog-js";
-
-// Runs once in the browser before hydration (Next.js instrumentation-client).
-// Requests go through /ingest (see next.config.mjs) so ad blockers don't drop them.
-const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
-
-if (key) {
+// Start loading analytics independently so hydration never waits for the SDK.
+async function startAnalytics(key: string) {
+  const { default: posthog } = await import("posthog-js");
   posthog.init(key, {
     api_host: "/ingest",
     ui_host: "https://us.posthog.com",
@@ -18,4 +14,11 @@ if (key) {
   // The PostHog project is shared with the personal site: tag every event so
   // the two can be split (filter `site = myresearchguide`).
   posthog.register({ site: "myresearchguide" });
+}
+
+const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
+if (key) {
+  void startAnalytics(key).catch(() => {
+    console.warn("Analytics could not be loaded.");
+  });
 }

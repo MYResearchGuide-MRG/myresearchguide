@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(process.env.MRG_LOCAL_PREVIEW === "1" ? { devIndicators: false } : {}),
   // Opt-in for the local preview: gzip responses stall in this Windows runtime.
   // Normal development and hosted production keep Next.js compression enabled.
   compress: process.env.MRG_LOCAL_PREVIEW !== "1",

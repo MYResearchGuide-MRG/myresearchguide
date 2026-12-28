@@ -2,19 +2,13 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useInView,
-} from "framer-motion";
+import { useInView } from "framer-motion";
 import { useHydrationSafeReducedMotion } from "@/components/ui/use-hydration-safe-reduced-motion";
 import { ArrowUpRight } from "lucide-react";
 import PartnerSupport from "./PartnerSupport";
-import NeuronBackdrop from "@/components/ui/NeuronBackdrop";
+import PageIntro from "@/components/PageIntro";
 import Autoplay from "embla-carousel-autoplay";
 import styles from "./PartnerTheme.module.css";
-import pageStyles from "../ContentPage.module.css";
 import {
   Carousel,
   CarouselContent,
@@ -232,27 +226,15 @@ function PartnerCarousel({ items, prefersReducedMotion }: { items: Org[]; prefer
 }
 
 export default function PartnersSponsors() {
-  const headerRef = useRef(null);
   const prefersReducedMotion = useHydrationSafeReducedMotion();
-  const heroVisible = useInView(headerRef);
-  const { scrollYProgress } = useScroll({ target: headerRef, offset: ["start start", "end start"] });
-  const backgroundOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   return (
     <div className="!bg-site-background !text-white">
-      <header ref={headerRef} className={pageStyles.hero}>
-        <motion.div style={{ opacity: prefersReducedMotion ? 1 : backgroundOpacity }} className={pageStyles.heroAtmosphere} data-visible={heroVisible}>
-          <NeuronBackdrop />
-        </motion.div>
-        <div className={pageStyles.heroFade} />
-        <div className={pageStyles.heroCopy}>
-          <h1 className={pageStyles.heroTitle}>
-            <span>Our Partners</span>
-            <span className="!bg-gradient-to-r !from-stone-400 !to-slate-300 !bg-clip-text !text-transparent">&amp; Sponsors</span>
-          </h1>
-          <p className={pageStyles.heroNote}><i>[ Supporting research access for all Malaysians. ]</i></p>
-        </div>
-      </header>
+      <PageIntro
+        title="Our Partners & Sponsors"
+        intro="Supporting research access for all Malaysians."
+        pattern="crossing"
+      />
 
       <div className={styles.content}>
         <Reveal className={styles.section}>

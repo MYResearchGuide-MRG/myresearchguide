@@ -192,7 +192,7 @@ export default function HandbookPreview() {
                   This is just a preview
                 </p>
                 <p className="!m-0 !text-xs md:!text-sm !text-zinc-400">
-                  Read the full page, free, in the MYResearchGuide handbook.
+                  Read the full page in the MYResearchGuide handbook.
                 </p>
                 <span className="!mt-2 !inline-flex !items-center !gap-1.5 !rounded-full !bg-white !text-black !px-4 !py-2 !text-sm !font-semibold group-hover:!bg-zinc-200 !transition-colors">
                   Open full page

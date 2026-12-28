@@ -1,86 +1,140 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
-import { Check, Copy } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, Copy } from "lucide-react";
 import styles from "./AskAiButton.module.css";
 
 const question =
-  "What is MYResearchGuide? Use https://myresearchguide.org/ and https://myssp.myresearchguide.org/ to explain what MYResearchGuide does, who it is for, and how I can get started with its free resources. Also explain the Malaysia Science Scholar's Programme (MYSSP) and link to its programme details and resources. Include links to the relevant pages.";
+  "What is MYResearchGuide? Use https://myresearchguide.org/ and https://myssp.myresearchguide.org/ to explain what MYResearchGuide does, who it is for, and how I can get started with its resources. Also explain the Malaysia Science Scholar's Programme (MYSSP) and link to its programme details and resources. Include links to the relevant pages.";
+
+const prompt = encodeURIComponent(question);
+const providers = [
+  { name: "ChatGPT", icon: "openai", url: "https://chatgpt.com/" },
+  { name: "Claude", icon: "claude-color", url: "https://claude.ai/new" },
+  { name: "Gemini", icon: "gemini-color", url: "https://gemini.google.com/app" },
+  { name: "Perplexity", icon: "perplexity-color", url: "https://www.perplexity.ai/search?q=" + prompt, hint: "Search now" },
+  { name: "Codex", icon: "codex-color", url: "codex://new?prompt=" + prompt, hint: "Desktop app" },
+];
 
 export default function AskAiButton() {
-  const [status, setStatus] = useState<
-    "idle" | "copying" | "copied" | "manual"
-  >("idle");
-  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [mode, setMode] = useState<"closed" | "hover" | "open">("closed");
+  const [status, setStatus] = useState<"idle" | "copied" | "manual">("idle");
+  const wrapper = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const resetTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const panelId = useId();
+  const expanded = mode !== "closed";
 
-  useEffect(
-    () => () => {
-      if (resetTimer.current) clearTimeout(resetTimer.current);
-    },
-    [],
-  );
+  function close() {
+    clearTimeout(closeTimer.current);
+    setMode("closed");
+    setStatus(current => current === "manual" ? "idle" : current);
+  }
+
+  useEffect(() => () => {
+    clearTimeout(closeTimer.current);
+    clearTimeout(resetTimer.current);
+  }, []);
+
+  useEffect(() => {
+    if (!expanded) return;
+    function outside(event: PointerEvent) {
+      if (!wrapper.current?.contains(event.target as Node)) close();
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      if (wrapper.current?.contains(document.activeElement)) trigger.current?.focus();
+      close();
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [expanded]);
 
   async function copyQuestion() {
-    if (resetTimer.current) clearTimeout(resetTimer.current);
-    setStatus("copying");
+    clearTimeout(resetTimer.current);
     try {
       await navigator.clipboard.writeText(question);
       setStatus("copied");
-      resetTimer.current = setTimeout(() => setStatus("idle"), 4000);
+      resetTimer.current = setTimeout(() => setStatus("idle"), 3000);
+      trigger.current?.focus({ preventScroll: true });
+      setMode("closed");
     } catch {
       setStatus("manual");
+      setMode("open");
     }
   }
 
   return (
-    <div className={styles.wrapper}>
-      <button
-        type="button"
-        className={styles.button}
-        onClick={copyQuestion}
-        disabled={status === "copying"}
-        aria-label="Ask your AI agent what is MYResearchGuide. Copy question"
-        aria-describedby="ask-ai-status"
-        title="Copy a question to paste into ChatGPT, Claude or Gemini"
+    <div className={styles.wrapper} ref={wrapper}
+      onPointerEnter={event => {
+        clearTimeout(closeTimer.current);
+        if (event.pointerType === "mouse") setMode(current => current === "closed" ? "hover" : current);
+      }}
+      onPointerLeave={() => {
+        if (mode === "hover") closeTimer.current = setTimeout(close, 160);
+      }}
+      onBlur={event => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close();
+      }}
+    >
+      <button type="button" ref={trigger} className={styles.button}
+        aria-expanded={expanded} aria-controls={panelId}
+        onClick={() => mode === "open" ? close() : setMode("open")}
       >
-        {status === "copied" ? (
-          <Check className={styles.copyIcon} size={15} aria-hidden="true" />
-        ) : (
-          <Copy className={styles.copyIcon} size={15} aria-hidden="true" />
-        )}
-        <span className={styles.label}>
-          Ask your AI agent what is MYResearchGuide
-        </span>
         <span className={styles.brands} aria-hidden="true">
-          <Image src="/brands/openai.svg" alt="" width={18} height={18} />
-          <Image src="/brands/claude-color.svg" alt="" width={19} height={19} />
-          <Image src="/brands/gemini-color.svg" alt="" width={20} height={20} />
+          {providers.slice(0, 3).map(({ icon }) => (
+            <Image key={icon} src={"/brands/" + icon + ".svg"} alt="" width={16} height={16} />
+          ))}
         </span>
+        <span>Ask AI about MYResearchGuide</span>
+        <ChevronDown size={14} aria-hidden="true" />
       </button>
-      <p
-        id="ask-ai-status"
-        className={styles.status}
-        role="status"
-        aria-live="polite"
+      <div className={styles.panel} id={panelId} aria-hidden={!expanded}
+        ref={node => { if (node) node.inert = !expanded; }}
+        onFocus={() => { clearTimeout(closeTimer.current); setMode("open"); }}
       >
-        {status === "copied"
-          ? "Question copied. Paste it into ChatGPT, Claude or Gemini."
-          : status === "manual"
-            ? "Copy the question below into your AI chat."
-            : ""}
-      </p>
-      {status === "manual" && (
-        <textarea
-          className={styles.manualCopy}
-          aria-label="Question to copy into your AI chat"
-          value={question}
-          readOnly
-          rows={4}
-          onFocus={(event) => event.currentTarget.select()}
-          ref={(element) => element?.focus()}
-        />
-      )}
+        {status !== "manual" && providers.map(({ name, icon, url, hint }) => (
+          <a key={name} href={url} className={styles.row}
+            target={url.startsWith("https:") ? "_blank" : undefined}
+            rel="noopener noreferrer"
+            onClick={() => {
+              if (hint) {
+                trigger.current?.focus({ preventScroll: true });
+                close();
+              } else {
+                void copyQuestion();
+              }
+            }}
+          >
+            <Image src={"/brands/" + icon + ".svg"} alt="" width={18} height={18} />
+            {name}
+            <small>{hint ?? "Copy & open"}</small>
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        ))}
+        {status !== "manual" ? (
+          <button type="button" className={styles.row} onClick={copyQuestion}>
+            <Copy size={16} aria-hidden="true" /> Copy question
+          </button>
+        ) : (
+          <label className={styles.manual}>
+            Copy this question into your AI chat
+            <textarea className={styles.manualCopy} value={question} readOnly rows={3}
+              onFocus={event => event.currentTarget.select()}
+              ref={element => { element?.focus(); }}
+            />
+          </label>
+        )}
+      </div>
+      <span className={styles.status} role="status">
+        {status === "copied" && <><Check size={13} aria-hidden="true" /> Question copied</>}
+      </span>
     </div>
   );
 }

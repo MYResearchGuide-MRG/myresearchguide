@@ -3,6 +3,7 @@
 
 import { useEffect, useId, useRef } from "react";
 import { useHydrationSafeReducedMotion } from "./ui/use-hydration-safe-reduced-motion";
+import { useNearViewport } from "./ui/use-near-viewport";
 import styles from "./MysspNetworkGraphic.module.css";
 
 // The six MYSSP research tracks, drawn as small pixel instruments.
@@ -43,8 +44,10 @@ export default function MysspNetworkGraphic() {
   const nodeRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const helpId = useId();
   const reducedMotion = useHydrationSafeReducedMotion();
+  const entered = useNearViewport(hostRef);
 
   useEffect(() => {
+    if (!entered) return;
     const host = hostRef.current;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d", { alpha: true });
@@ -100,14 +103,17 @@ export default function MysspNetworkGraphic() {
       const centre = { x: width / 2, y: height / 2 };
       ctx.clearRect(0, 0, width, height);
       // A deterministic halftone cloud. Smooth changes avoid random-frame flicker.
+      ctx.fillStyle = "#d2d2d2";
       for (const point of field) {
         const density = (Math.sin(point.wave + t * .32) + 1) / 2;
+        if (density <= .28) continue;
         const proximity = pointer && !reducedMotion ? Math.max(0, 1 - Math.hypot(point.x - pointer.x, point.y - pointer.y) / 95) : 0;
         const alpha = Math.max(0, density - .28) * (1.1 + proximity * .7) * point.falloff;
         if (alpha < .018) continue;
-        ctx.fillStyle = `rgba(210,210,210,${alpha})`;
+        ctx.globalAlpha = Math.min(1, alpha);
         ctx.fillRect(Math.round(point.x), Math.round(point.y), 1.6, 1.6);
       }
+      ctx.globalAlpha = 1;
       const nodes = NODES.map((_, index) => {
         const base = basePosition(index);
         const node = constrainPosition(base.x + offsets[index].x * width, base.y + offsets[index].y * height);
@@ -338,6 +344,7 @@ export default function MysspNetworkGraphic() {
           const nx = x / width, ny = y / height;
           const radial = Math.hypot((nx - .5) * 1.7, (ny - .5) * 1.8);
           const falloff = Math.sqrt(Math.max(0, 1 - radial)) * Math.min(1, Math.min(nx, 1 - nx, ny, 1 - ny) * 10);
+          if (falloff === 0) continue;
           field.push({ x, y, falloff,
             wave: Math.sin(nx * 13 + ny * 5) * 2.4 + Math.cos(ny * 16 - nx * 4) * 1.8 + nx * 9 });
         }
@@ -379,7 +386,7 @@ export default function MysspNetworkGraphic() {
       document.removeEventListener("visibilitychange", visibilityChange);
       document.removeEventListener("pointerdown", outsidePointerDown);
     };
-  }, [reducedMotion]);
+  }, [entered, reducedMotion]);
 
   return (
     <div ref={hostRef} className={styles.graphic} role="group" aria-label="MYSSP research fields. Interactive graph" aria-describedby={helpId}>

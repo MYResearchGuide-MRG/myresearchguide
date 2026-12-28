@@ -3,7 +3,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: calc(100svh - 72px);
+  min-height: calc(100svh - 64px);
   padding: clamp(96px, 12svh, 144px) 32px 64px;
   overflow: clip;
   background: var(--site-background);
@@ -13,10 +13,10 @@
 .title {
   margin: 0 0 28px;
   font: inherit;
-  font-size: clamp(42px, 4.8vw, 68px);
-  font-weight: 500;
+  font-size: var(--title-size);
+  font-weight: 400;
   line-height: 1.08;
-  letter-spacing: -0.045em;
+  letter-spacing: -.025em;
 }
 
 /* The section already supplies its own spacing before the footer border. */

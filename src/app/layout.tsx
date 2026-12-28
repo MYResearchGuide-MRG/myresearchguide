@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
+import "@fontsource-variable/geist-mono";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.css";
-import "katex/dist/katex.min.css";
 
-const inter = Inter({
-  subsets: ["latin"],
+const geist = localFont({
+  src: "../fonts/Geist-latin.woff2",
+  weight: "400 500",
   display: "swap",
   variable: "--font-site-sans",
 });
 
 const siteDescription =
-  "MYResearchGuide is a free, beginner-friendly platform that helps Malaysian students start and grow in STEM research with practical steps, researcher insight, and a community built by Malaysians for Malaysians.";
+  "MYResearchGuide is a beginner-friendly platform that helps Malaysian students start and grow in STEM research with practical steps, researcher insight, and a community built by Malaysians for Malaysians.";
 
 export const metadata: Metadata = {
   title: "MYResearchGuide | Malaysia's #1 Guide to STEM Research",
@@ -46,7 +47,7 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="./favicon.ico" />
       </head>
-      <body id="app" className={`${inter.className} ${inter.variable}`} suppressHydrationWarning>
+      <body id="app" className={`${geist.className} ${geist.variable}`} suppressHydrationWarning>
         {children}
       </body>
       <GoogleAnalytics gaId="G-MQSLLXRJCJ" />

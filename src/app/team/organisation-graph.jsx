@@ -78,7 +78,7 @@ function StaggerGroup({ children, className, reduced, as: Tag = motion.div }) {
       variants={reduced ? staticGroupVariants : groupVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: "some" }}
     >
       {children}
     </Tag>

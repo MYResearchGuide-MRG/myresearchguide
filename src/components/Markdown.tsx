@@ -4,6 +4,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
+import "katex/dist/katex.min.css";
 
 // Shared markdown renderer (articles body + editor preview). Isomorphic —
 // safe on the server (article detail) and in the client (dashboard preview).
@@ -16,9 +17,11 @@ export default function Markdown({ children }: { children: string }) {
         remarkPlugins={[remarkGfm, remarkMath]}
         rehypePlugins={[rehypeKatex]}
         components={{
-          a: ({ node: _node, ...props }) => (
-            <a {...props} target="_blank" rel="noopener noreferrer" />
-          ),
+          a: ({ node, ...props }) => {
+            // The markdown syntax tree node is not an HTML attribute.
+            void node;
+            return <a {...props} target="_blank" rel="noopener noreferrer" />;
+          },
         }}
       >
         {children}

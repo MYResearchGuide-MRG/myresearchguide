@@ -7,8 +7,17 @@
 
 /* 2. YOUR CUSTOM STYLES (Make sure they follow the directives) */
 :root {
-  --site-background: #121212;
-  --site-background-rgb: 18 18 18;
+  --site-background: #000;
+  --site-width: 1240px;
+  --site-nav-height: 56px;
+  --button-radius: 7px;
+  --site-gutter: clamp(20px, 5.7vw, 100px);
+  --ink-muted: #a9aab1;
+  --title-size: clamp(30px, 3.2vw, 54px);
+  --section-size: clamp(25px, 2.22vw, 36px);
+  --panel-line: #222225;
+  --font-caption: "Geist Mono Variable", monospace;
+  --site-background-rgb: 0 0 0;
   --card-background: #000;
 }
 

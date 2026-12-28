@@ -15,7 +15,7 @@
   --org-subtle: #71717a;
   --org-focus: rgba(255, 255, 255, 0.45);
   position: relative;
-  padding: 6rem clamp(1rem, 5vw, 4rem) 0;
+  padding: 0 clamp(1rem, 5vw, 4rem);
   color: var(--org-text);
   background: transparent;
 }
@@ -33,9 +33,10 @@
   text-align: center;
 }
 
-.organisationTitle {
+.organisationTitle,
+.advisorsTitle {
   margin: 0;
-  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-size: clamp(30px, 2.7vw, 42px);
   font-weight: 400;
   letter-spacing: -0.045em;
   line-height: 1.05;
@@ -381,11 +382,7 @@
 }
 
 .advisorsTitle {
-  margin: 0;
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 400;
   letter-spacing: -0.04em;
-  line-height: 1.05;
 }
 
 .advisorsTitle span {
@@ -664,15 +661,11 @@
 
 @media (max-width: 767px) {
   .organisation {
-    padding: 4rem 1.25rem 0;
+    padding: 0 1.25rem;
   }
 
   .organisationHeader {
     padding: 3.5rem 0 3rem;
-  }
-
-  .organisationTitle {
-    font-size: clamp(2.25rem, 12vw, 3.5rem);
   }
 
   .organisationSubtitle {

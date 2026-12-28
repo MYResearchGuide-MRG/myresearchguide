@@ -1,4 +1,4 @@
-.content { width: 100%; max-width: 1224px; margin-inline: auto; padding: 40px 32px 80px; }
+.content { width: 100%; max-width: calc(var(--site-width) + 2 * var(--site-gutter)); margin-inline: auto; padding: 0 var(--site-gutter) 80px; }
 .section { margin-bottom: 80px; scroll-margin-top: 116px; }
 .sectionHeading { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
 .sectionHeading h2 { margin: 0; font: inherit; font-size: clamp(30px, 3.6vw, 44px); font-weight: 500; line-height: 1.18; letter-spacing: -.045em; scroll-margin-top: 116px; }
@@ -93,7 +93,7 @@
 }
 @media (max-width: 699px) {
   .sponsorGrid { grid-template-columns: minmax(0,1fr); gap: 16px; }
-  .content { padding: 24px 20px 60px; }
+  .content { padding: 0 var(--site-gutter) 60px; }
   .section { margin-bottom: 56px; }
   .sectionHeading { gap: 16px; margin-bottom: 22px; }
   .sectionHeading h2 { font-size: 30px; }

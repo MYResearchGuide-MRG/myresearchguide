@@ -1,13 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { Geist } from "next/font/google";
 import { ArrowUpRight, Play } from "lucide-react";
 import { HANDBOOK_URL, handbookGroups } from "@/data/handbook-preview";
 import { useHydrationSafeReducedMotion } from "./ui/use-hydration-safe-reduced-motion";
 import styles from "./HandbookSection.module.css";
 
-const geist = Geist({ subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 const pages = handbookGroups.flatMap(group => group.pages);
 const features = [
   {
@@ -117,7 +115,7 @@ export default function HandbookSection() {
   }
 
   return (
-    <section ref={sectionRef} id="handbook" className={`${geist.className} ${styles.section}`} aria-labelledby="handbook-heading">
+    <section ref={sectionRef} id="handbook" className={styles.section} aria-labelledby="handbook-heading">
       <div className={styles.inner}>
         <header className={styles.heading}>
           <h2 id="handbook-heading">The MYResearchGuide Handbook</h2>
@@ -190,7 +188,7 @@ export default function HandbookSection() {
                   className={styles.video}
                   data-ready={ready && !mediaError}
                   src={hasEntered ? `/media/handbook/${feature.id}.mp4` : undefined}
-                  poster={`/media/handbook/${feature.id}.webp`}
+                  poster={hasEntered ? `/media/handbook/${feature.id}.webp` : undefined}
                   preload="metadata"
                   muted
                   playsInline

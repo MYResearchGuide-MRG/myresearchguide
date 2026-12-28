@@ -66,7 +66,7 @@ export default function Mission() {
               }
               className="md:text-left"
             >
-              <h2 className="text-center !text-3xl md:!text-5xl !font-medium !tracking-tight !text-white">
+              <h2 className="text-center !text-2xl md:!text-3xl !font-normal !tracking-tight !text-white">
                 Our mission
               </h2>
             </motion.div>
@@ -77,7 +77,7 @@ export default function Mission() {
             <div className="!max-w-4xl !mx-auto !relative !z-0 !text-center">
               <ScrollReveal
                 text="MYResearchGuide (termed MRG) was founded in 2026 and is a not-for-profit organisation crafted in collaboration with Malaysian researchers from top institutions around the world. Our mission is to make STEM research accessible towards all Malaysian youth, and through curated initiatives are dedicated to bridging the gap between curiosity and opportunity."
-                className="!text-2xl sm:!text-3xl md:!text-4xl !font-semibold !leading-[1.35] !tracking-tight !text-white"
+                className="!text-xl sm:!text-2xl md:!text-3xl !font-normal !leading-[1.35] !tracking-tight !text-white"
               />
             </div>
 

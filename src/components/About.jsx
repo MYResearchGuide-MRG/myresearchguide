@@ -9,34 +9,31 @@ export default function About1() {
     <section className={styles.section} aria-labelledby="about-mrg-heading">
       <div className={styles.inner}>
         <h2 id="about-mrg-heading" className={styles.heading}>
-          All you need to know about
-          <span>MYResearchGuide.</span>
+          About MYResearchGuide
         </h2>
         <div className={styles.community}>
           <div className={styles.copy}>
-            <h3>Our Community</h3>
+            <h3>By Malaysians, for Malaysians.</h3>
             <p className={styles.intro}>
-              MYResearchGuide is crafted in collaboration with Malaysian
-              researchers all across the world.
+              MYResearchGuide is a beginner-friendly platform
+              that helps Malaysian students start and grow in STEM research
+              with practical steps, researcher insight, and community support.
             </p>
             <div className={styles.stat}>
               <ResearcherCount />
               <p>
-                Malaysian researchers
-                <span>from top institutions and research labs around the world.</span>
+                Researchers
+                <span>from universities and research labs around the world are part of our community.</span>
               </p>
             </div>
-            <section className={styles.invitation} aria-labelledby="community-invitation-heading">
-              <h4 id="community-invitation-heading">Want to be part of our community?</h4>
-              <div className={styles.actions}>
-                <a href="https://forms.gle/SWL2CsYJRbrVyKWe6" target="_blank" rel="noopener noreferrer" className={styles.primary}>
-                  <span>Join our community</span><ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-                <Link href="/researchers" className={styles.secondary}>
-                  <span>Meet our researchers</span><ArrowUpRight size={16} aria-hidden="true" />
-                </Link>
-              </div>
-            </section>
+            <div className={styles.actions}>
+              <a href="https://forms.gle/SWL2CsYJRbrVyKWe6" target="_blank" rel="noopener noreferrer" className={styles.primary}>
+                <span>Join our community</span><ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+              <Link href="/researchers" className={styles.secondary}>
+                <span>Meet our researchers</span>
+              </Link>
+            </div>
           </div>
           <PixelCommunityGlobe />
         </div>

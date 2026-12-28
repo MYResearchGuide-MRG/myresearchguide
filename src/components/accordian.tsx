@@ -69,9 +69,9 @@ const accordionItems: AccordionItemType[] = [
     {
         icon: Accessibility,
         value: "item-5",
-        question: "Is MYResearchGuide free?",
+        question: "How much does MYSSP cost?",
         answer:
-            "Yes absolutely! We believe that every Malaysians deserve to have a chance to work on researches. ",
+            "Check the MYSSP website for your intake or contact our team to ask about fees and what they cover.",
     },
 ];
 

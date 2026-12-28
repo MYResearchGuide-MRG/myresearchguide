@@ -3,7 +3,9 @@
 import React, { useState } from "react";
 import localFont from "next/font/local";
 import { motion } from "framer-motion";
-import { Linkedin, Instagram, Mail, ArrowRight } from "lucide-react";
+import { Linkedin, Instagram, Mail, ArrowRight, Youtube } from "lucide-react";
+import SpotifyIcon from "@/components/SpotifyIcon";
+import { SPOTIFY_SHOW, YOUTUBE_CHANNEL } from "@/data/interviews";
 import actionMotion from "@/components/ui/action-motion.module.css";
 import { FloatingPaths } from "@/components/ui/background-paths";
 import { useHydrationSafeReducedMotion } from "@/components/ui/use-hydration-safe-reduced-motion";
@@ -80,6 +82,18 @@ export default function VerticalContactSection() {
       label: "Instagram",
       value: "@myresearchguide",
       Icon: Instagram,
+    },
+    {
+      href: SPOTIFY_SHOW,
+      label: "Spotify",
+      value: "MYResearchGuide Interview Series",
+      Icon: SpotifyIcon,
+    },
+    {
+      href: YOUTUBE_CHANNEL,
+      label: "YouTube",
+      value: "@MYResearchGuide_Official",
+      Icon: Youtube,
     },
     {
       href: "mailto:myresearchguide.org@gmail.com",
@@ -238,7 +252,7 @@ export default function VerticalContactSection() {
               <button
                 type="submit"
                 disabled={sending}
-                className={`${actionMotion.light} !inline-flex !items-center !gap-2 !bg-white !text-black !px-8 !py-3.5 !rounded-full !font-medium !text-sm !normal-case !tracking-normal disabled:!opacity-60 disabled:!cursor-not-allowed`}
+                className={`${actionMotion.light} !inline-flex !items-center !gap-2 !bg-white !text-black !px-8 !py-3.5 !rounded-[var(--button-radius)] !font-medium !text-sm !normal-case !tracking-normal disabled:!opacity-60 disabled:!cursor-not-allowed`}
               >
                 {status && status !== "Sending..." ? status : "Send message"}
                 <ArrowRight
