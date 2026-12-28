@@ -2,7 +2,7 @@ export const people = [
   {
     id: "dun-li-chan",
     name: "Dun Li Chan",
-    title: "Founder (Guide Advisor)",
+    title: "Founder (Advisor)",
     tier: "executive",
     departments: [],
     image: "/profile/team/dun-li-chan.jpg",
@@ -11,7 +11,7 @@ export const people = [
         label: "LinkedIn",
         url: "https://www.linkedin.com/in/dun-li-chan-6b3095269/",
       },
-      { label: "Website", url: "https://ehdunhackme.github.io/" },
+      { label: "Website", url: "https://dunlichan.com/" },
       {
         label: "Google Scholar",
         url: "https://scholar.google.com/citations?user=UOYqiG4AAAAJ&hl=en",
@@ -33,31 +33,25 @@ export const people = [
     ],
   },
   {
+    id: "max-lee-carter",
+    name: "Max Lee Carter",
+    title: "Technical Director",
+    tier: "director",
+    departments: ["tech"],
+    image: "/profile/team/max-lee-carter.webp",
+    links: [
+      { label: "Website", url: "https://undivisible.dev/" },
+    ],
+  },
+  {
     id: "yan-he-tan",
     name: "Yan He Tan",
     title: "External Relations Director",
     tier: "director",
     departments: ["external-relations"],
-    image: "/profile/yanhe.jpeg",
+    image: "/profile/team/yan-he-tan.webp",
     links: [
-      {
-        label: "LinkedIn",
-        url: "https://www.linkedin.com/in/yan-he-tan-877289219/",
-      },
-    ],
-  },
-  {
-    id: "jocelyn-gresia",
-    name: "Jocelyn Gresia",
-    title: "Secretarial Director",
-    tier: "director",
-    departments: ["secretarial", "events", "financial"],
-    image: "/profile/team/jocelyn.png",
-    links: [
-      {
-        label: "LinkedIn",
-        url: "https://www.linkedin.com/in/jocelyn-gresia-4a6555368",
-      },
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/yan-he-tan-877289219/" },
     ],
   },
   {
@@ -69,22 +63,6 @@ export const people = [
     image: "/profile/fathy.png",
     links: [
       { label: "LinkedIn", url: "https://www.linkedin.com/in/mfathyrashad/" },
-    ],
-  },
-  {
-    id: "max-carter-kei-ming-sze",
-    name: "Max Carter Kei Ming Sze",
-    title: "Technical Director",
-    tier: "director",
-    departments: ["tech"],
-    image: "/profile/team/max-carter-kei-ming-sze.webp",
-    links: [
-      { label: "Website", url: "https://undivisible.dev/" },
-      { label: "GitHub", url: "https://github.com/undivisible" },
-      { label: "LinkedIn", url: "https://www.linkedin.com/in/ihatemaxcarter/" },
-      { label: "Instagram", url: "https://www.instagram.com/ihatemaxcarter/" },
-      { label: "X", url: "https://x.com/ihatemaxcarter" },
-      { label: "Email", url: "mailto:max@tsc.hk" },
     ],
   },
   {
@@ -116,18 +94,27 @@ export const people = [
   {
     id: "caryn-see-jing-ern",
     name: "Caryn See Jing Ern",
-    title: "Media & Marketing Member",
+    title: "Graphic Designer",
     tier: "member",
     departments: ["media"],
-    image: "/profile/anonymous.svg",
+    image: "/profile/team/caryn-see-jing-ern.webp",
+    links: [
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/caryn-see-jing-ern-73a0653a8/" },
+      { label: "Instagram", url: "https://www.instagram.com/seejingern/" },
+    ],
   },
   {
     id: "you-suyi",
     name: "You Suyi",
-    title: "Media & Marketing Member",
+    title: "Video Editor",
     tier: "member",
-    departments: ["media", "external-relations"],
-    image: "/profile/anonymous.svg",
+    departments: ["media"],
+    image: "/profile/team/you-suyi.webp",
+    links: [
+      { label: "Website", url: "https://yousuyi.xyz/" },
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/yousuyi/" },
+      { label: "Instagram", url: "https://www.instagram.com/y.suyi_/" },
+    ],
   },
   {
     id: "sarah-lim",
@@ -135,72 +122,114 @@ export const people = [
     title: "Media & Marketing Member",
     tier: "member",
     departments: ["media"],
-    image: "/profile/team/sarah.jpeg",
+    image: "/profile/team/sarah-lim.webp",
     links: [
-      { label: "Instagram", url: "https://www.instagram.com/sar.captures" },
+      { label: "Instagram", url: "https://www.instagram.com/sar.captures/" },
     ],
+  },
+  {
+    id: "wong-zi-ying-valerie",
+    name: "Wong Zi Ying Valerie",
+    title: "Media & Marketing Member",
+    tier: "member",
+    departments: ["media"],
+    image: "/profile/team/wong-zi-ying-valerie.webp",
+    links: [
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/singerstudies/" },
+      { label: "Instagram", url: "https://www.instagram.com/singerstudies/" },
+      { label: "YouTube", url: "https://www.youtube.com/@singerstudies" },
+    ],
+  },
+  {
+    id: "sanjhanaa-sivasubramaniam",
+    name: "Sanjhanaa A/P Sivasubramaniam",
+    title: "Media & Marketing Member",
+    tier: "member",
+    departments: ["media"],
+    image: "/profile/team/sanjhanaa-sivasubramaniam.webp",
+  },
+  {
+    id: "saw-zi-hang",
+    name: "Saw Zi Hang",
+    title: "Media & Marketing Member",
+    tier: "member",
+    departments: ["media"],
+    image: "/profile/team/saw-zi-hang.webp",
+  },
+  {
+    id: "ee-jing-xuan",
+    name: "Ee Jing Xuan",
+    title: "External Relations & Secretarial Member",
+    tier: "member",
+    departments: ["external-relations", "secretarial"],
+    image: "/profile/team/ee-jing-xuan.webp",
+  },
+  {
+    id: "foo-jin-cheong",
+    name: "Foo Jin Cheong",
+    title: "External Relations & Financial Member",
+    tier: "member",
+    departments: ["external-relations", "financial"],
+    image: "/profile/team/foo-jin-cheong.webp",
+    links: [
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/foo-jin-cheong-275906428/" },
+    ],
+  },
+  {
+    id: "craig-ng",
+    name: "Craig Ng",
+    title: "External Relations & Secretarial Member",
+    tier: "member",
+    departments: ["external-relations", "secretarial"],
+    image: "/profile/team/craig-ng.webp",
   },
   {
     id: "pau-chen-you",
     name: "Pau Chen You",
-    title: "Content Writing Member",
+    title: "Events Member",
     tier: "member",
-    departments: ["content-writing"],
-    image: "/profile/team/pau-chen-you.jpeg",
+    departments: ["events"],
+    image: "/profile/team/pau-chen-you.webp",
+    links: [
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/chen-you-pau/" },
+    ],
+  },
+  {
+    id: "samantha-chan-teng-wei",
+    name: "Samantha Chan Teng Wei",
+    title: "Events Member",
+    tier: "member",
+    departments: ["events"],
+    image: "/profile/team/samantha-chan-teng-wei.webp",
+  },
+  {
+    id: "hasif-hammani",
+    name: "Hasif Hammani bin Mohd Alizam",
+    title: "Secretarial Member",
+    tier: "member",
+    departments: ["secretarial"],
+    image: "/profile/team/hasif-hammani.webp",
+    links: [
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/hasifhammani/" },
+    ],
   },
 ];
 
 export const departments = [
-  {
-    id: "tech",
-    name: "Tech",
-    icon: "code",
-    directorId: "max-carter-kei-ming-sze",
-    memberIds: ["fathy-rashad", "ernest-tan-yong-xin", "janelle-tan-en-xin"],
-  },
-  {
-    id: "media",
-    name: "Media & Marketing",
-    icon: "camera",
-    memberIds: [
-      "caryn-see-jing-ern",
-      "you-suyi",
-      "sarah-lim",
-    ],
-  },
-  {
-    id: "external-relations",
-    name: "External Relations",
-    icon: "handshake",
-    directorId: "yan-he-tan",
-    memberIds: ["you-suyi"],
-  },
-  {
-    id: "secretarial",
-    name: "Secretarial",
-    icon: "clipboard",
-    directorId: "jocelyn-gresia",
-    memberIds: [],
-  },
-  {
-    id: "events",
-    name: "Events",
-    icon: "calendar",
-    memberIds: ["jocelyn-gresia"],
-  },
-  {
-    id: "content-writing",
-    name: "Content Writing",
-    icon: "pen",
-    memberIds: ["pau-chen-you"],
-  },
-  {
-    id: "financial",
-    name: "Financial",
-    icon: "wallet",
-    memberIds: ["jocelyn-gresia"],
-  },
-];
+  { id: "tech", name: "Tech", icon: "code" },
+  { id: "media", name: "Media & Marketing", icon: "camera" },
+  { id: "external-relations", name: "External Relations", icon: "handshake" },
+  { id: "events", name: "Events", icon: "calendar" },
+  { id: "secretarial", name: "Secretarial", icon: "clipboard" },
+  { id: "financial", name: "Financial", icon: "wallet" },
+].map((department) => {
+  const roster = people.filter((person) => person.departments.includes(department.id));
+  return {
+    ...department,
+    directorId: roster.find((person) => person.tier === "director")?.id,
+    memberIds: roster.filter((person) => person.tier === "member").map((person) => person.id),
+  };
+});
 
 export const advisors = [
   {

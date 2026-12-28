@@ -327,8 +327,8 @@ function DepartmentBranch({ department, index, onSelect, peopleById, reduced }) 
       className={styles.treeBranch}
       aria-label={`${department.name} people`}
       data-shown={shown}
-      /* Cascade across a desktop row of four. */
-      style={{ "--column": index % 4 }}
+      /* Cascade across a desktop row of three. */
+      style={{ "--column": index % 3 }}
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={() => setHovered(false)}
       onFocus={(event) => setKeyboardFocused(event.target.matches(":focus-visible"))}
