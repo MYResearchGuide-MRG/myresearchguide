@@ -110,7 +110,9 @@ export default function Foot() {
               />
             </Link>
             <p className={styles.copyright}>
-              © {new Date().getFullYear()} MYResearchGuide. All rights reserved.
+              © {new Date().getFullYear()} MYResearchGuide.
+              <br />
+              All rights reserved.
             </p>
           </div>
           {linkGroups.map(({ title, links }) => (
