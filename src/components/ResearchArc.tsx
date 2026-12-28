@@ -14,9 +14,13 @@ const paths = [
   ["Malaysia Science Scholar’s Programme", "Explore eight weeks of mentored research", null],
 ] as const;
 
-function arcHeight(x: number) {
-  const u = 2 * x - 1;
-  return 0.255 + 0.62 * u * u;
+// Two currents turn through each other, then share the same fine tail.
+function streamHeight(x: number, lane: number, current: number, phase: number) {
+  const remaining = 1 - x;
+  const centre = 0.375 - 0.124 * Math.sin(5.75 * x - 0.35) + 0.062 * remaining ** 3;
+  const radius = 0.003 + remaining * (0.12 + 0.21 * remaining ** 2);
+  const twist = Math.sin(9.4 * x - phase);
+  return centre + radius * (lane + current * twist);
 }
 
 // Stable positions keep the same stream when the viewport changes.
@@ -26,17 +30,15 @@ function makeGrains() {
     seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
     return seed / 4294967296;
   }
-  return Array.from({ length: 7200 }, () => {
-    const angle = random() * Math.PI * 2;
-    const radius = Math.sqrt(-2 * Math.log(1 - random()));
-    return {
-      x: random(),
-      y: radius * Math.sin(angle),
-      speed: 0.018 + random() * 0.026,
-      light: random() ** 2,
-      phase: random() * Math.PI * 2,
-    };
-  });
+  return Array.from({ length: 7200 }, (_, index) => ({
+    x: random(),
+    // Thread a narrow ribbon of light through the more scattered grains.
+    lane: (random() + random() - 1) * (index % 4 === 0 ? 0.085 : 0.84),
+    current: (random() < 0.5 ? -1 : 1) * (0.42 + 0.18 * random()),
+    speed: 0.018 + random() * 0.026,
+    light: random() ** 2,
+    phase: random() * Math.PI * 2,
+  }));
 }
 
 export default function ResearchArc() {
@@ -60,12 +62,14 @@ export default function ResearchArc() {
 
     function draw(context: CanvasRenderingContext2D) {
       context.clearRect(0, 0, width, height);
+      if (!width || !height) return;
       const scale = Math.min(1.15, Math.max(0.65, width / 1180));
       const count = Math.min(grains.length, Math.floor(width * 6));
       const t = elapsed / 1000;
       // Unveil the papers and particles together, from Community to MYSSP.
       const front = reduced ? 1.3 : 1.3 * Math.min(1, t / 1.05);
-      const lift = Math.sin(t * 0.44) * 0.009;
+      const lift = Math.sin(t * 0.44) * 0.006;
+      const phase = 0.8 + 0.38 * Math.sin(t * 0.45);
       context.fillStyle = "#f1f4ff";
 
       // A diffuse cloud at the first link converges to a fine strand at MYSSP.
@@ -73,32 +77,31 @@ export default function ResearchArc() {
         const g = grains[i];
         const x = (g.x + t * g.speed) % 1;
         if (x >= front) continue;
-        const arch = arcHeight(x) + lift;
         const wave = Math.sin(x * 10 - t * 0.56 + g.phase);
-        const spread = 0.004 + 0.16 * (1 - x) ** 2;
-        const y = arch + spread * (g.y + 0.35 * wave);
-        const fade = Math.min(1, (front - x) / 0.3, x * 9, (1 - x) * 8, (0.735 - y) * 9);
+        const y = streamHeight(x, g.lane + 0.045 * wave, g.current, phase) + lift;
+        const fade = Math.min(1, (front - x) / 0.3, x * 10, (1 - x) * 15, (0.735 - y) * 12);
         if (fade <= 0) continue;
         const column = x * paths.length;
-        const index = Math.floor(column);
-        const glow = highlights[index];
-        const focus = glow ? glow * Math.sin((column - index) * Math.PI) : 0;
-        const size = scale * (0.65 + (1 - x) * (0.54 + g.light * 1.65) + focus * 0.36);
-        context.globalAlpha = fade * (0.14 + 0.68 * g.light + focus * 0.18) * (0.86 + 0.14 * wave);
+        const columnIndex = Math.floor(column);
+        const glow = highlights[columnIndex];
+        const focus = glow ? glow * Math.sin((column - columnIndex) * Math.PI) : 0;
+        const size = scale * (0.74 + (1 - x) * (0.48 + g.light * 1.56) + focus * 0.36);
+        const brightness = (i % 4 === 0 ? 0.27 : 0.14) + 0.64 * g.light + focus * 0.18;
+        context.globalAlpha = fade * Math.min(1, brightness) * (0.86 + 0.14 * wave);
         context.fillRect(x * width, y * height, size, size);
       }
 
       // The foreground pages travel at a common speed to preserve spacing.
       // The sprite contains four CC0 PLOS front pages, documented in graphics/README.md.
       if (pages.complete && pages.naturalWidth) {
-        const total = Math.min(96, Math.round(width / 13));
+        const total = Math.min(76, Math.round(width / 18));
         for (let i = 0; i < total; i++) {
           const g = grains[i];
           const x = ((i + g.x * 0.48) / total + t * 0.034) % 1;
-          if (x > 0.69) continue;
+          if (x > 0.76) continue;
           const wave = Math.sin(g.phase + t * 0.8);
-          const y = arcHeight(x) + lift + 0.21 * (1 - x) ** 2 * (g.y + wave * 0.28);
-          const fade = Math.min(1, (front - x) / 0.3, x * 9, (0.69 - x) * 6, (0.73 - y) * 10, y * 8);
+          const y = streamHeight(x, g.lane + 0.13 * wave, g.current, phase) + lift;
+          const fade = Math.min(1, (front - x) / 0.3, (x - 0.024) * 15, (0.76 - x) * 6, (0.73 - y) * 10, y * 8);
           if (fade <= 0) continue;
           const size = scale * (8 + 26 * g.light) * (1 - x) ** 2;
           context.save();
