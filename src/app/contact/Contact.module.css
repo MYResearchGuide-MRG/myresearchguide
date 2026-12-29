@@ -7,7 +7,7 @@
   padding: clamp(96px, 12svh, 144px) 32px 64px;
   overflow: clip;
   background: var(--site-background);
-  color: #f3f3f3;
+  color: var(--foreground);
 }
 
 .title {

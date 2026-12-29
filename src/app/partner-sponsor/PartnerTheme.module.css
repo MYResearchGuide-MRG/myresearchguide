@@ -7,18 +7,18 @@
 .slide { padding-left: 16px; flex-basis: 33.333333%; }
 .controls { display: flex; flex-shrink: 0; gap: 8px; }
 .control { composes: dark from "../../components/ui/action-motion.module.css"; }
-.carousel .control { position: static; width: 44px; height: 44px; border: 1px solid #333; border-radius: 4px; background: #000; color: #ccc; transform: none; box-shadow: none; transition: border-color 180ms ease, color 180ms ease; }
+.carousel .control { position: static; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 4px; background: #000; color: #ccc; transform: none; box-shadow: none; transition: border-color 180ms ease, color 180ms ease; }
 .carousel .control:hover { border-color: #888; background: #000; color: #fff; }
 .carousel .control:focus-visible { outline: 2px solid #eee; outline-offset: 3px; }
-.card { display: flex; flex-direction: column; align-items: center; height: 100%; min-height: 400px; padding: 32px 28px 28px; border: 1px solid #2a2a2a; border-radius: 8px; background: var(--card-background); text-align: center; transition: border-color 220ms ease; }
+.card { display: flex; flex-direction: column; align-items: center; height: 100%; min-height: 400px; padding: 32px 28px 28px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card-background); text-align: center; transition: border-color 220ms ease; }
 .card:hover, .card:focus-within { border-color: #555; }
-.logo { display: grid; place-items: center; flex-shrink: 0; width: 96px; height: 96px; margin-bottom: 24px; padding: 14px; overflow: hidden; border-radius: 50%; background: #fff; }
+.logo { display: grid; place-items: center; flex-shrink: 0; width: 96px; height: 96px; margin-bottom: 24px; padding: 14px; overflow: hidden; border-radius: 50%; background: var(--primary); }
 .logo[data-fit="cover"] { padding: 0; }
 .logo[data-small-padding="true"] { padding: 4px; }
 .logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .logo[data-fit="cover"] img { object-fit: cover; }
-.card h3 { margin: 0 0 14px; color: #eee; font: inherit; font-size: 20px; font-weight: 500; line-height: 1.35; letter-spacing: -.025em; }
-.card p { margin: 0 0 24px; color: #a3a3a3; font-size: 14px; line-height: 1.75; }
+.card h3 { margin: 0 0 14px; color: var(--foreground); font: inherit; font-size: 20px; font-weight: 500; line-height: 1.35; letter-spacing: -.025em; }
+.card p { margin: 0 0 24px; color: var(--ink-muted); font-size: 14px; line-height: 1.75; }
 .visit { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-top: auto; color: #ddd; font-size: 13px; line-height: 20px; text-decoration: none; }
 .visit span { position: relative; }
 .visit span::after { content: ""; position: absolute; inset: auto 0 -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 250ms ease; }
@@ -48,15 +48,15 @@
 .academicCopy p { font-size: 15px; line-height: 1.75; margin-bottom: 16px; }
 .academicCopy .visit { margin-top: 0; }
 .angelHeading { color: #b5ddcb; }
-.angelCard { position: relative; isolation: isolate; display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: center; gap: 44px; padding: 32px; border: 1px solid transparent; border-radius: 8px; background: linear-gradient(#000, #000) padding-box, linear-gradient(115deg, #293e34, #87bba0 25%, #24362d 48%, #263a31 70%, #a2d1b8 88%, #293e34) border-box; background-size: 100% 100%, 240% 100%; transition: border-color 220ms ease; }
+.angelCard { position: relative; isolation: isolate; display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: center; gap: 44px; padding: 32px; border: 1px solid transparent; border-radius: var(--radius); background: linear-gradient(#000, #000) padding-box, linear-gradient(115deg, #293e34, #87bba0 25%, #24362d 48%, #263a31 70%, #a2d1b8 88%, #293e34) border-box; background-size: 100% 100%, 240% 100%; transition: border-color 220ms ease; }
 .angelCard:hover, .angelCard:focus-within { border-color: #87bba0; }
 .angelCard::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #a2d1b8; opacity: 0; pointer-events: none; transition: opacity 350ms ease; }
 .angelCard:hover::before, .angelCard:focus-within::before { opacity: .55; }
-.angelPortrait { width: 200px; aspect-ratio: 10 / 11; overflow: hidden; border-radius: 5px; background: #111; }
+.angelPortrait { width: 200px; aspect-ratio: 10 / 11; overflow: hidden; border-radius: var(--radius-md); background: #111; }
 .angelPortrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
 .angelCopy { min-width: 0; }
-.angelCopy h3 { margin: 0; color: #f3f3f3; font: inherit; font-size: clamp(28px, 2.7vw, 36px); font-weight: 500; line-height: 1.2; letter-spacing: -.035em; }
-.angelCopy p { margin: 18px 0 20px; color: #aaa; font-size: 16px; line-height: 1.75; }
+.angelCopy h3 { margin: 0; color: var(--foreground); font: inherit; font-size: clamp(28px, 2.7vw, 36px); font-weight: 500; line-height: 1.2; letter-spacing: -.035em; }
+.angelCopy p { margin: 18px 0 20px; color: var(--ink-muted); font-size: 16px; line-height: 1.75; }
 .angelCopy p span { display: block; }
 .angelLinks { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .angelLinks .visit { margin-top: 0; }

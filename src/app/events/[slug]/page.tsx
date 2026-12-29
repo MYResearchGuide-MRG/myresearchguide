@@ -64,7 +64,7 @@ export default async function ArticleDetail({
         <div className="!max-w-3xl !mx-auto">
           <Link
             href="/events"
-            className="!inline-flex !items-center !gap-2 !text-zinc-500 hover:!text-white !text-sm !mb-10 !no-underline !transition-colors"
+            className="!inline-flex !items-center !gap-2 !text-muted-foreground hover:!text-white !text-sm !mb-10 !no-underline !transition-colors"
           >
             <ArrowLeft size={15} />
             All events
@@ -80,7 +80,7 @@ export default async function ArticleDetail({
             </p>
           ) : null}
 
-          <div className="!flex !flex-wrap !items-center !gap-3 !text-sm !text-zinc-500 !mb-8">
+          <div className="!flex !flex-wrap !items-center !gap-3 !text-sm !text-muted-foreground !mb-8">
             {author?.name ? (
               author.role === "researcher" ? (
                 <Link
@@ -106,7 +106,7 @@ export default async function ArticleDetail({
             <img
               src={article.cover_image}
               alt={article.title}
-              className="!w-full !rounded-3xl !border !border-zinc-800 !mb-10"
+              className="!w-full !rounded-xl !border !border-border !mb-10"
             />
           ) : null}
 

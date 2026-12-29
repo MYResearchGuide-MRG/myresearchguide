@@ -47,9 +47,9 @@
   left: 50%;
   width: min(310px, 100vw - 36px);
   padding: 6px;
-  border-radius: 16px;
-  border: 1px solid #ffffff21;
-  background: #101011f7;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  background: var(--popover);
   box-shadow: 0 14px 42px #000b, inset 0 1px #ffffff06;
   visibility: hidden;
   opacity: 0;
@@ -72,17 +72,17 @@
   min-height: 43px;
   padding: 0 12px;
   border-radius: var(--button-radius);
-  color: #f2f2f3;
+  color: var(--popover-foreground);
   text-decoration: none;
   font-size: 14px;
 }
 .row small {
   margin-left: auto;
   font-size: 12px;
-  color: #a7a7ae;
+  color: var(--ink-muted);
 }
-.row > svg { color: #a1a1a8; }
-.row:is(:hover, :focus-visible) { background: #ffffff10; color: white; }
+.row > svg { color: var(--ink-muted); }
+.row:is(:hover, :focus-visible) { background: var(--accent); color: white; }
 
 button.row { margin-top: 9px; position: relative; color: #d1d1d6; }
 button.row::before {
@@ -118,9 +118,9 @@ button.row svg { width: 18px; }
   margin: 4px 6px 6px;
   padding: 10px;
   border: 1px solid #555;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: #171717;
-  color: #eee;
+  color: var(--foreground);
   font: inherit;
   font-size: 16px;
   line-height: 1.5;

@@ -19,16 +19,16 @@ export default function ArticleCard({ article }: { article: ArticleSummary }) {
   return (
     <Link
       href={`/events/${article.slug}`}
-      className="!group !relative !bg-zinc-900/50 !rounded-3xl !p-6 !border !border-zinc-800 !flex !flex-col hover:!border-white/40 !transition-colors !no-underline"
+      className="!group !relative !bg-card !rounded-xl !p-6 !border !border-border !flex !flex-col hover:!border-white/40 !transition-colors !no-underline"
     >
       {article.cover_image ? (
         <img
           src={article.cover_image}
           alt={article.title}
-          className="!w-full !aspect-video !object-cover !rounded-2xl !mb-4"
+          className="!w-full !aspect-video !object-cover !rounded-lg !mb-4"
         />
       ) : (
-        <div className="!w-full !aspect-video !rounded-2xl !mb-4 !bg-gradient-to-br !from-zinc-800 !to-zinc-950 !flex !items-center !justify-center">
+        <div className="!w-full !aspect-video !rounded-lg !mb-4 !bg-gradient-to-br !from-zinc-800 !to-zinc-950 !flex !items-center !justify-center">
           <span className="!text-white/25 !font-bold !p-4 !text-center">
             {article.title}
           </span>
@@ -42,7 +42,7 @@ export default function ArticleCard({ article }: { article: ArticleSummary }) {
         <span className="!text-[10px] !uppercase !tracking-[0.2em] !border !border-zinc-700 !rounded-full !px-2.5 !py-1 !text-zinc-400">
           {tag}
         </span>
-        <span className="!text-xs !text-zinc-500">
+        <span className="!text-xs !text-muted-foreground">
           {formatMDYY(article.published_at)}
         </span>
       </div>

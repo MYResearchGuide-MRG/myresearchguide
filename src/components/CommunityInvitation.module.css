@@ -16,7 +16,7 @@
   padding: 24px clamp(20px, 2vw, 32px) 24px clamp(36px, 4vw, 56px);
   overflow: hidden;
   border: 1px solid var(--panel-line);
-  border-radius: 22px;
+  border-radius: var(--radius-xl);
   background: var(--card-background);
 }
 
@@ -83,8 +83,8 @@
   min-height: 44px;
   border: 1px solid #494949;
   border-radius: var(--button-radius);
-  background: #fff;
-  color: #151515;
+  background: var(--primary);
+  color: var(--primary-foreground);
   font-size: 13px;
   line-height: 20px;
   text-decoration: none;

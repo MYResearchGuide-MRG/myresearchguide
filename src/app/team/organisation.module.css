@@ -1,17 +1,12 @@
-/* Organisation section.
-   Palette and shapes intentionally mirror the site-wide dark theme used by the
-   researcher/interview cards: pure black surfaces on a charcoal ground with
-   zinc-800 borders, monochrome text, and white-based hover/focus accents. */
-
 .organisation {
   --org-surface: var(--card-background);
-  --org-surface-hover: var(--card-background);
+  --org-surface-hover: var(--popover);
   --org-surface-solid: var(--card-background);
-  --org-border: #27272a;
+  --org-border: var(--border);
   --org-border-hover: rgba(255, 255, 255, 0.4);
   --org-hairline: rgba(255, 255, 255, 0.08);
-  --org-text: #ffffff;
-  --org-muted: #a1a1aa;
+  --org-text: var(--foreground);
+  --org-muted: var(--ink-muted);
   --org-subtle: #71717a;
   --org-focus: rgba(255, 255, 255, 0.45);
   position: relative;

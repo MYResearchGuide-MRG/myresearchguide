@@ -183,7 +183,7 @@ export default function ResearcherGrid({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by name, university, or field…"
               aria-label="Search researchers"
-              className="!w-full !bg-black !text-zinc-100 !border !border-zinc-800 !rounded-xl !pl-11 !pr-4 !py-3 !text-sm !outline-none focus:!border-white/40 !transition-colors !placeholder-zinc-500"
+              className="!w-full !bg-card !text-foreground !border !border-input !rounded-lg !pl-11 !pr-4 !py-3 !text-sm !outline-none focus:!border-white/40 !transition-colors !placeholder-muted-foreground"
             />
           </div>
 
@@ -255,14 +255,14 @@ export default function ResearcherGrid({
                       ease: [0.22, 0.72, 0.25, 1],
                       layout: { duration: 0.32, ease: [0.22, 0.72, 0.25, 1] },
                     }}
-                    className="!group !relative !bg-black !rounded-3xl !p-8 !border !border-zinc-800 !flex !flex-col !items-center !text-center !transition-colors"
+                    className="!group !relative !bg-card !rounded-xl !p-8 !border !border-border !flex !flex-col !items-center !text-center !transition-colors"
                   >
                     {/* Whole-card link for completed profiles (overlay; socials sit above it) */}
                     {/* {completed ? (
                       <Link
                         href={`/researchers/${slugify(r.name)}`}
                         aria-label={`Read ${r.name}'s interview`}
-                        className="!absolute !inset-0 !z-0 !rounded-3xl"
+                        className="!absolute !inset-0 !z-0 !rounded-xl"
                       />
                     ) : null} */}
 
@@ -280,7 +280,7 @@ export default function ResearcherGrid({
                             className="!w-full !h-full !object-cover"
                           />
                         ) : (
-                          <span className="!text-2xl !font-bold !text-zinc-400">
+                          <span className="!text-2xl !font-bold !text-muted-foreground">
                             {initials(r.name)}
                           </span>
                         )}
@@ -301,7 +301,7 @@ export default function ResearcherGrid({
                     <p className="!text-zinc-500 !text-sm !mb-4">{r.tagline}</p>
 
                     {r.research ? (
-                      <p className="!text-zinc-400 !text-sm !mb-5">
+                      <p className="!text-muted-foreground !text-sm !mb-5">
                         <span className="!text-zinc-500">Research: </span>
                         {r.research}
                       </p>
@@ -338,7 +338,7 @@ export default function ResearcherGrid({
 
                     {/* Temporarily disabled — re-enable when interview pages should be promoted
                     {completed ? (
-                      <span className="!mt-5 !inline-flex !items-center !gap-1 !text-xs !font-semibold !text-zinc-400 group-hover:!text-white !transition-colors">
+                      <span className="!mt-5 !inline-flex !items-center !gap-1 !text-xs !font-semibold !text-muted-foreground group-hover:!text-white !transition-colors">
                         Read interview
                         <ArrowRight
                           size={13}
@@ -373,7 +373,7 @@ function SocialIcon({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className={`${actionMotion.dark} !inline-flex !items-center !justify-center !w-9 !h-9 !rounded-lg !bg-zinc-800/70 !border !border-zinc-700 !text-zinc-300 !no-underline !relative !z-10`}
+      className={`${actionMotion.dark} !inline-flex !items-center !justify-center !w-9 !h-9 !rounded-lg !bg-secondary !border !border-input !text-zinc-300 !no-underline !relative !z-10`}
       onClick={(e) => e.stopPropagation()}
     >
       {children}

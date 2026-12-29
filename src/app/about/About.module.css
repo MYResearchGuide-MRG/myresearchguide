@@ -5,10 +5,10 @@
   margin-top: 28px;
   padding-inline: clamp(20px, 3vw, 32px) 8px;
   border: 1px solid var(--panel-line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: linear-gradient(110deg, #101011, #060606);
   overflow: hidden;
-  color: #f5f5f5;
+  color: var(--foreground);
   text-decoration: none;
 }
 
@@ -74,7 +74,7 @@
 
 .credit {
   composes: text from "../../components/ui/action-motion.module.css";
-  color: #f5f5f5;
+  color: var(--foreground);
 }
 
 .credit small, .credit time {

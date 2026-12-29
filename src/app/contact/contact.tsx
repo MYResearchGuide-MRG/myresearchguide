@@ -107,7 +107,7 @@ export default function VerticalContactSection() {
   const labelClass =
     "!text-[13px] !font-normal !normal-case !tracking-normal !text-white/55";
   const inputClass =
-    "!w-full !bg-transparent !text-white !text-lg !py-2 !border-0 !border-b !border-white/20 !rounded-none !outline-none !placeholder-white/25 focus:!border-white focus:!bg-white/[0.03] !transition-colors !duration-200";
+    "!w-full !bg-transparent !text-white !text-lg !py-2 !border-0 !border-b !border-input !rounded-none !outline-none !placeholder-muted-foreground focus:!border-white focus:!bg-white/[0.03] !transition-colors !duration-200";
 
   return (
     <section className={`${geist.className} ${styles.section}`} aria-labelledby="contact-heading">
@@ -252,7 +252,7 @@ export default function VerticalContactSection() {
               <button
                 type="submit"
                 disabled={sending}
-                className={`${actionMotion.light} !inline-flex !items-center !gap-2 !bg-white !text-black !px-8 !py-3.5 !rounded-[var(--button-radius)] !font-medium !text-sm !normal-case !tracking-normal disabled:!opacity-60 disabled:!cursor-not-allowed`}
+                className={`${actionMotion.light} !inline-flex !items-center !gap-2 !bg-primary !text-primary-foreground !px-8 !py-3.5 !rounded-[var(--button-radius)] !font-medium !text-sm !normal-case !tracking-normal disabled:!opacity-60 disabled:!cursor-not-allowed`}
               >
                 {status && status !== "Sending..." ? status : "Send message"}
                 <ArrowRight

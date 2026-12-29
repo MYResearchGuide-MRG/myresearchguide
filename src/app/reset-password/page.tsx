@@ -23,7 +23,7 @@ export default async function ResetPasswordPage({
         <ResetForm code={code} tokenHash={tokenHash} />
       ) : (
         <div className="min-h-screen bg-site-background flex items-center justify-center !text-white !px-4">
-          <div className="!bg-zinc-900/50 !rounded-3xl !border !border-zinc-800 !p-8 !max-w-md !w-full !text-center">
+          <div className="!bg-card !rounded-xl !border !border-border !p-8 !max-w-md !w-full !text-center">
             <h1 className="!text-2xl !font-bold !mb-2">Invalid link</h1>
             <p className="!text-sm !text-zinc-400">
               This link isn&apos;t a password reset link. Request a new one from

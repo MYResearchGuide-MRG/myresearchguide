@@ -2,7 +2,7 @@
   padding: 96px 32px;
   min-height: 60vh;
   background: var(--site-background);
-  color: #f3f3f3;
+  color: var(--foreground);
 }
 
 .heading {

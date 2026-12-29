@@ -15,7 +15,7 @@
   max-width: min(calc(var(--site-width) + 36px), var(--available));
   margin-top: 0;
   border: 1px solid transparent;
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   background: var(--site-background);
   color: #fff;
   pointer-events: auto;
@@ -28,8 +28,8 @@
 .shell[data-floating="true"] {
   max-width: min(1040px, var(--available));
   transform: translateY(8px);
-  border-color: #29292c;
-  background: #090909;
+  border-color: var(--border);
+  background: var(--popover);
   box-shadow: 0 8px 26px #0006;
 }
 
@@ -110,9 +110,9 @@
   left: -16px;
   width: 224px;
   padding: 6px;
-  border: 1px solid #313134;
-  border-radius: 10px;
-  background: #090909;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--popover);
   box-shadow: 0 12px 28px #0008;
   opacity: 0;
   visibility: hidden;
@@ -131,18 +131,18 @@
   inset: -12px 0 100%;
 }
 .desktopLinks .submenu[id="about-links"] { width: 192px; }
-.desktopLinks .submenu a[aria-current] { background: #151515; }
+.desktopLinks .submenu a[aria-current] { background: var(--secondary); }
 .submenu a {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 12px 10px;
-  border-radius: 5px;
-  color: #bbb;
+  border-radius: var(--radius-md);
+  color: var(--ink-muted);
   font-size: 14px;
   text-decoration: none;
 }
-.submenu a:hover, .submenu a:focus-visible { background: #191919; }
+.submenu a:hover, .submenu a:focus-visible { background: var(--accent); }
 .panel .disclosure { display: block; }
 .panel button.panelLink {
   display: flex;
@@ -170,7 +170,7 @@
 .panel .submenuLinks {
   min-height: 0;
   overflow: hidden;
-  border-left: 1px solid #333;
+  border-left: 1px solid var(--border);
 }
 .panel .submenu a {
   min-height: 44px;
@@ -216,9 +216,9 @@
 .secondary { composes: dark from "./ui/action-motion.module.css"; }
 .primary,
 .primary:hover {
-  color: #080808;
-  background: #fff;
-  border-color: #fff;
+  color: var(--primary-foreground);
+  background: var(--primary);
+  border-color: var(--primary);
 }
 
 .primary:hover {
@@ -228,7 +228,7 @@
 
 .secondary,
 .secondary:hover {
-  color: #eee;
+  color: var(--foreground);
   background: transparent;
   border-color: rgb(255 255 255 / 22%);
 }
@@ -245,8 +245,8 @@
   z-index: 1;
   width: 270px;
   padding: 14px 16px;
-  border: 1px solid #333;
-  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   background: #181818;
   box-shadow: 0 8px 24px rgb(0 0 0 / 30%);
   opacity: 0;
@@ -263,7 +263,7 @@
 
 .tooltip span {
   margin-top: 4px;
-  color: #aaa;
+  color: var(--ink-muted);
 }
 
 .ctaGroup:hover .tooltip,
@@ -306,8 +306,8 @@
   overscroll-behavior: contain;
   padding: 12px;
   border: 1px solid rgb(255 255 255 / 12%);
-  border-radius: 12px;
-  background: #111;
+  border-radius: var(--radius-xl);
+  background: var(--popover);
   box-shadow: 0 16px 40px rgb(0 0 0 / 35%);
 }
 
@@ -317,8 +317,8 @@
 
 .panelLink {
   padding: 14px 16px;
-  border-radius: 6px;
-  color: #bbb;
+  border-radius: var(--radius-md);
+  color: var(--ink-muted);
   font-size: 15px;
   line-height: 1.4;
   text-decoration: none;
@@ -326,7 +326,7 @@
 
 .panelLink[aria-current] {
   color: #fff;
-  background: rgb(255 255 255 / 6%);
+  background: var(--secondary);
 }
 
 .panelActions {

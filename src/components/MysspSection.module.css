@@ -1,11 +1,11 @@
-.section { padding: 0 var(--site-gutter) 104px; background: var(--site-background); color: #eee; scroll-margin-top: 110px; }
+.section { padding: 0 var(--site-gutter) 104px; background: var(--site-background); color: var(--foreground); scroll-margin-top: 110px; }
 .inner { max-width: var(--site-width); margin-inline: auto; }
 .heading { max-width: 980px; margin: 0 0 36px; font: inherit; font-size: var(--section-size); font-weight: 400; line-height: 1.2; letter-spacing: -.025em; text-wrap: balance; }
 .heading span { white-space: nowrap; }
-.overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); overflow: hidden; border: 1px solid var(--panel-line); border-radius: 22px; background: var(--card-background); }
-.copy { background: #0e0e0f; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 44px 36px; }
+.overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); overflow: hidden; border: 1px solid var(--panel-line); border-radius: var(--radius-xl); background: var(--card-background); }
+.copy { background: var(--popover); position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 44px 36px; }
 .lead { max-width: 440px; margin: 0; font-size: clamp(21px, 1.7vw, 25px); line-height: 1.35; letter-spacing: -.035em; }
-.description { max-width: 425px; margin: 22px 0 0; color: #aaa; font-size: 15px; line-height: 1.8; }
+.description { max-width: 425px; margin: 22px 0 0; color: var(--ink-muted); font-size: 15px; line-height: 1.8; }
 .description + .description { margin: 14px 0 32px; }
 .link { composes: light from "./ui/action-motion.module.css"; box-shadow: 0 0 18px #ffffff23; display: inline-flex; align-items: center; justify-content: center; gap: 24px; min-height: 38px; padding: 8px 20px; border: 1px solid #eee; border-radius: var(--button-radius); background: #eee; color: #111; font-size: 13px; line-height: 20px; text-decoration: none; }
 .link:hover { background: #d4d4d4; }

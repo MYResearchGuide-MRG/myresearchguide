@@ -1,8 +1,6 @@
-/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 
-// Shared centered-card layout for the auth pages, matching the site's
-// black / zinc-900 / rounded-3xl aesthetic (see ResearcherGrid).
+// Shared card layout for the auth pages.
 export default function AuthShell({
   title,
   subtitle,
@@ -23,21 +21,21 @@ export default function AuthShell({
           >
             MYResearchGuide
           </Link>
-          <p className="!text-xs !uppercase !tracking-[0.2em] !text-zinc-500 !mt-1">
+          <p className="!text-xs !uppercase !tracking-[0.2em] !text-muted-foreground !mt-1">
             Member portal
           </p>
         </div>
 
-        <div className="!bg-zinc-900/50 !rounded-3xl !border !border-zinc-800 !p-8 !shadow-2xl !shadow-black/60">
+        <div className="!bg-card !rounded-xl !border !border-border !p-8 !shadow-2xl !shadow-black/60">
           <h1 className="!text-4xl !font-bold !tracking-tighter !mb-1">{title}</h1>
           {subtitle ? (
-            <p className="!text-sm !text-zinc-500 !mb-6">{subtitle}</p>
+            <p className="!text-sm !text-muted-foreground !mb-6">{subtitle}</p>
           ) : null}
           {children}
         </div>
 
         <p className="!text-center !text-xs !text-zinc-600 !mt-6">
-          <Link href="/" className="!text-zinc-500 hover:!text-white !no-underline !transition-colors">
+          <Link href="/" className="!text-muted-foreground hover:!text-white !no-underline !transition-colors">
             ← Back to site
           </Link>
         </p>
@@ -47,7 +45,7 @@ export default function AuthShell({
 }
 
 export const inputClass =
-  "!w-full !bg-zinc-950 !text-zinc-100 !border !border-zinc-800 !rounded-xl !px-4 !py-3 !text-sm !outline-none focus:!border-white/40 !transition-colors !placeholder-zinc-600";
+  "!w-full !bg-background !text-foreground !border !border-input !rounded-lg !px-4 !py-3 !text-sm !outline-none focus:!border-white/40 !transition-colors !placeholder-muted-foreground";
 
 export const primaryBtnClass =
-  "!w-full !bg-white !text-black !rounded-xl !py-3 !text-sm !font-bold !transition-colors hover:!bg-zinc-200 disabled:!opacity-50 disabled:!cursor-not-allowed !cursor-pointer";
+  "!w-full !bg-primary !text-primary-foreground !rounded-lg !py-3 !text-sm !font-bold !transition-colors hover:!bg-zinc-200 disabled:!opacity-50 disabled:!cursor-not-allowed !cursor-pointer";

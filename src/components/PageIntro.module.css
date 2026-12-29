@@ -9,11 +9,11 @@
   padding: 54px 20px;
   width: min(var(--site-width), 100% - 2 * var(--site-gutter));
   margin: 28px auto clamp(42px, 5vw, 76px);
-  color: #f5f5f5;
+  color: var(--foreground);
   text-align: center;
   overflow: hidden;
   border: 1px solid var(--panel-line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: radial-gradient(ellipse at center, #101011, #000 72%);
 }
 .waves {
