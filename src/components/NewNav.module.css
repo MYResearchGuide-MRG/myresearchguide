@@ -19,13 +19,15 @@
   background: var(--site-background);
   color: #fff;
   pointer-events: auto;
-  transition: max-width 380ms ease-out, margin-top 300ms ease-out,
-    border-color 250ms ease, box-shadow 250ms ease;
+  --float-motion: 480ms cubic-bezier(.26, .1, .18, 1);
+  transition: max-width var(--float-motion), transform var(--float-motion),
+    background-color var(--float-motion), border-color var(--float-motion),
+    box-shadow var(--float-motion);
 }
 
 .shell[data-floating="true"] {
   max-width: min(1040px, var(--available));
-  margin-top: 8px;
+  transform: translateY(8px);
   border-color: #29292c;
   background: #090909;
   box-shadow: 0 8px 26px #0006;
@@ -38,7 +40,7 @@
   gap: 16px;
   height: calc(var(--site-nav-height) - 2px);
   padding-inline: 17px;
-  transition: height 300ms ease-out;
+  transition: height var(--float-motion);
 }
 
 .shell[data-floating="true"] .bar { height: 54px; }
@@ -100,7 +102,7 @@
   color: var(--ink-muted);
 }
 .chevron:focus-visible { outline: 2px solid white; }
-.disclosure button svg { transition: transform 180ms ease; }
+.disclosure button svg { transition: transform 300ms cubic-bezier(.22, .8, .25, 1); }
 .disclosure button[aria-expanded="true"] svg { transform: rotate(180deg); color: white; }
 .desktopLinks .submenu {
   position: absolute;
@@ -112,7 +114,16 @@
   border-radius: 10px;
   background: #090909;
   box-shadow: 0 12px 28px #0008;
-  animation: menu-in 160ms ease-out;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 160ms ease, transform 180ms ease, visibility 0s 180ms;
+}
+.desktopLinks .submenu[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 200ms ease, transform 260ms cubic-bezier(.22, .8, .25, 1);
 }
 .desktopLinks .submenu::before {
   content: "";
@@ -143,9 +154,23 @@
 .panel button.panelLink[aria-expanded="true"] { color: #fff; }
 .panel button.panelLink:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 .panel .submenu {
-  margin: 0 0 6px 16px;
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-left: 16px;
+  opacity: 0;
+  --reveal: 300ms cubic-bezier(.22, .8, .25, 1);
+  transition: grid-template-rows var(--reveal), margin-bottom var(--reveal), opacity 160ms ease;
+}
+.panel .submenu[data-open="true"] {
+  grid-template-rows: 1fr;
+  margin-bottom: 6px;
+  opacity: 1;
+  transition-duration: 300ms, 300ms, 220ms;
+}
+.panel .submenuLinks {
+  min-height: 0;
+  overflow: hidden;
   border-left: 1px solid #333;
-  animation: menu-in 160ms ease-out;
 }
 .panel .submenu a {
   min-height: 44px;
@@ -155,7 +180,7 @@
 }
 .panel .submenu a[aria-current] {
   color: #fff;
-  box-shadow: -1px 0 #fff;
+  box-shadow: inset 1px 0 #fff;
 }
 
 .actions,
@@ -284,7 +309,6 @@
   border-radius: 12px;
   background: #111;
   box-shadow: 0 16px 40px rgb(0 0 0 / 35%);
-  animation: menu-in 180ms ease-out;
 }
 
 .panelLinks {
@@ -323,11 +347,6 @@
   flex-shrink: 0;
 }
 
-@keyframes menu-in {
-  from { opacity: 0; transform: translateY(-6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 @media (min-width: 1024px) {
   .bar { display: grid; grid-template-columns: 1fr auto 1fr; }
   .brand { justify-self: start; }
@@ -348,6 +367,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .shell, .bar, .cta, .tooltip { transition: none; }
-  .panel, .panel .submenu, .desktopLinks .submenu { animation: none; }
+  .panel .submenu[data-open], .desktopLinks .submenu[data-open] { transition: none; }
   .disclosure button svg { transition: none; }
 }

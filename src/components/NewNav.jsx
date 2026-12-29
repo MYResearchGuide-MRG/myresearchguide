@@ -1,7 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
@@ -27,13 +28,6 @@ const navLinks = [
   },
   { name: "Contact Us", href: "/contact" },
 ];
-
-function subscribeToScroll(callback) {
-  window.addEventListener("scroll", callback, { passive: true });
-  return () => window.removeEventListener("scroll", callback);
-}
-const getScrolled = () => window.scrollY > 30;
-const getServerScrolled = () => false;
 
 function NavCta({ href, id, title, tip, primary = false, children }) {
   return (
@@ -143,13 +137,15 @@ function NavItem({ link, pathname, onNavigate, mobile, expanded, setOpenHref }) 
         {mobile && link.name}
         <ChevronDown size={mobile ? 17 : 14} aria-hidden />
       </button>
-      <div id={id} className={styles.submenu} hidden={!expanded}>
-        {link.options.map(({ href, title, mobileTitle }) => (
-          <Link key={href} href={href} onClick={navigate} aria-current={pathname === href ? "page" : undefined}>
-            {mobile && mobileTitle ? mobileTitle : title}
-            {!mobile && <ArrowUpRight size={15} aria-hidden />}
-          </Link>
-        ))}
+      <div id={id} className={styles.submenu} inert={!expanded} data-open={expanded}>
+        <div className={styles.submenuLinks}>
+          {link.options.map(({ href, title, mobileTitle }) => (
+            <Link key={href} href={href} onClick={navigate} aria-current={pathname === href ? "page" : undefined}>
+              {mobile && mobileTitle ? mobileTitle : title}
+              {!mobile && <ArrowUpRight size={15} aria-hidden />}
+            </Link>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -157,11 +153,23 @@ function NavItem({ link, pathname, onNavigate, mobile, expanded, setOpenHref }) 
 
 export default function Nav() {
   const [isOpen, setIsOpen] = useState(false);
-  const scrolled = useSyncExternalStore(subscribeToScroll, getScrolled, getServerScrolled);
+  const [scrolled, setScrolled] = useState(false);
+  const reduced = useReducedMotion();
   const pathname = usePathname();
   const shellRef = useRef(null);
   const toggleRef = useRef(null);
   const panelRef = useRef(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y > 30) setScrolled(true);
+      else if (y <= 8) setScrolled(false);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -183,7 +191,7 @@ export default function Nav() {
       if (event.key !== "Tab") return;
       // Keep keyboard navigation in the header while background scrolling is locked.
       const focusable = Array.from(shellRef.current.querySelectorAll("a[href], button"))
-        .filter((element) => element.getClientRects().length > 0);
+        .filter((element) => !element.closest("[inert]") && element.getClientRects().length > 0);
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
       if (event.shiftKey && document.activeElement === first) {
@@ -217,13 +225,14 @@ export default function Nav() {
   return (
     <>
       <header data-site-nav className={styles.frame}>
-        <div
-          ref={shellRef}
-          className={styles.shell}
-          data-floating={scrolled || isOpen}
-        >
+        <div ref={shellRef} className={styles.shell} data-floating={scrolled || isOpen}>
           <div className={styles.bar}>
-            <HomeLink href={pathname === "/" ? "#home" : "/"} className={styles.brand} onClick={closeMenu} aria-label="MYResearchGuide home">
+            <HomeLink
+              href={pathname === "/" ? "#home" : "/"}
+              className={styles.brand}
+              onClick={closeMenu}
+              aria-label="MYResearchGuide home"
+            >
               <img src="/MRG1W.png" alt="MYResearchGuide" width={750} height={107} />
             </HomeLink>
 
@@ -267,28 +276,48 @@ export default function Nav() {
             </div>
           </div>
 
-          {isOpen && (
-            <nav
-              ref={panelRef}
-              id="mobile-navigation-menu"
-              aria-label="Mobile navigation"
-              className={styles.panel}
-            >
-              <div className={styles.panelLinks}>
-                <NavLinks pathname={pathname} onNavigate={closeMenu} mobile />
-              </div>
-              <div className={styles.panelActions}>
-                <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" onClick={closeMenu} className={`${styles.cta} ${styles.secondary}`}>
-                  <DiscordIcon />
-                  Discord
-                </a>
-                <a href={MAILING_LIST_URL} target="_blank" rel="noopener noreferrer" onClick={closeMenu} className={`${styles.cta} ${styles.primary}`}>
-                  Mailing List
-                  <ArrowUpRight size={15} aria-hidden />
-                </a>
-              </div>
-            </nav>
-          )}
+          <div inert={!isOpen}>
+            <AnimatePresence>
+              {isOpen && (
+                <motion.nav
+                  ref={panelRef}
+                  id="mobile-navigation-menu"
+                  aria-label="Mobile navigation"
+                  className={styles.panel}
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6, transition: { duration: reduced ? 0 : 0.18, ease: "easeOut" } }}
+                  transition={{ duration: reduced ? 0 : 0.28, ease: [0.22, 0.8, 0.25, 1] }}
+                >
+                  <div className={styles.panelLinks}>
+                    <NavLinks pathname={pathname} onNavigate={closeMenu} mobile />
+                  </div>
+                  <div className={styles.panelActions}>
+                    <a
+                      href={DISCORD_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={closeMenu}
+                      className={`${styles.cta} ${styles.secondary}`}
+                    >
+                      <DiscordIcon />
+                      Discord
+                    </a>
+                    <a
+                      href={MAILING_LIST_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={closeMenu}
+                      className={`${styles.cta} ${styles.primary}`}
+                    >
+                      Mailing List
+                      <ArrowUpRight size={15} aria-hidden />
+                    </a>
+                  </div>
+                </motion.nav>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
       </header>
       <div className={styles.spacer} aria-hidden />
