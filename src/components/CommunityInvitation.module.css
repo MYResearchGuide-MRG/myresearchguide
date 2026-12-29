@@ -32,7 +32,14 @@
 
 .content { padding-block: 14px; }
 
-.map { display: block; width: 100%; height: auto; pointer-events: none; }
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  /* Blend the map's black background into the card, keeping the lights white. */
+  mix-blend-mode: screen;
+}
 .node { filter: drop-shadow(0 0 5px white); }
 .signal { display: none; }
 @media (prefers-reduced-motion: no-preference) {
