@@ -5,9 +5,8 @@
 .overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); overflow: hidden; border: 1px solid var(--panel-line); border-radius: 22px; background: var(--card-background); }
 .copy { background: #0e0e0f; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 44px 36px; }
 .lead { max-width: 440px; margin: 0; font-size: clamp(21px, 1.7vw, 25px); line-height: 1.35; letter-spacing: -.035em; }
-.description, .selection { max-width: 425px; color: #aaa; font-size: 15px; line-height: 1.8; }
-.description { margin: 22px 0 0; }
-.selection { margin: 14px 0 32px; }
+.description { max-width: 425px; margin: 22px 0 0; color: #aaa; font-size: 15px; line-height: 1.8; }
+.description + .description { margin: 14px 0 32px; }
 .link { composes: light from "./ui/action-motion.module.css"; box-shadow: 0 0 18px #ffffff23; display: inline-flex; align-items: center; justify-content: center; gap: 24px; min-height: 38px; padding: 8px 20px; border: 1px solid #eee; border-radius: var(--button-radius); background: #eee; color: #111; font-size: 13px; line-height: 20px; text-decoration: none; }
 .link:hover { background: #d4d4d4; }
 .link:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
@@ -15,15 +14,14 @@
   .overview { grid-template-columns: 1fr; }
   .copy { padding: 36px; }
   .lead { max-width: 600px; }
-  .description, .selection { max-width: 600px; }
-  .description { margin-top: 18px; }
-  .selection { margin-bottom: 24px; }
+  .description { max-width: 600px; margin-top: 18px; }
+  .description + .description { margin-bottom: 24px; }
 }
 @media (max-width: 599px) {
   .section { padding: 0 20px 64px; }
   .heading { margin-bottom: 24px; font-size: var(--section-size); }
   .copy { padding: 28px 24px; }
   .lead { font-size: 23px; }
-  .description, .selection { font-size: 14px; line-height: 1.75; }
+  .description { font-size: 14px; line-height: 1.75; }
 }
 @media (prefers-reduced-motion: reduce) { .link { transition: none; } }

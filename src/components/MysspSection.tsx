@@ -1,5 +1,4 @@
 import { ArrowUpRight } from "lucide-react";
-import { MYSSP_DESCRIPTION } from "@/data/myssp";
 import MysspNetworkGraphic from "./MysspNetworkGraphic";
 import MysspLink from "./MysspLink";
 import styles from "./MysspSection.module.css";
@@ -13,12 +12,16 @@ export default function MysspSection() {
         </h2>
         <div className={styles.overview}>
           <div className={styles.copy}>
-            <p className={styles.lead}>{MYSSP_DESCRIPTION}</p>
-            <p className={styles.description}>
-              Students spend eight weeks on a STEM project with a research mentor from Cambridge, NUS, Warwick or another university.
+            <p className={styles.lead}>
+              Built exclusively for students who have the greatest passion in what they do.
             </p>
-            <p className={styles.selection}>
-              Exclusively for the best of the best in STEM, with selection driven by merit rather than diversity for diversity’s sake.
+            <p className={styles.description}>
+              Spend three months on a STEM research project working in a team of up to three,
+              and produce a live presentation, written report and video summary to a panel of academic judges.
+            </p>
+            <p className={styles.description}>
+              Project teams are led by mentors from our network of postgraduate researchers
+              at institutions including Cambridge, NUS, Warwick and HKUST.
             </p>
             <MysspLink className={styles.link}>
               Explore MYSSP <ArrowUpRight size={15} aria-hidden="true" />

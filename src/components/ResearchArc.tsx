@@ -8,10 +8,10 @@ import { useHydrationSafeReducedMotion } from "./ui/use-hydration-safe-reduced-m
 import styles from "./ScienceHero.module.css";
 
 const paths = [
-  ["Community", "Join the conversation on Discord", "#community-invitation"],
+  ["Community", "Join Malaysia’s hub for STEM Research, available on Discord.", "#community-invitation"],
   ["Meet researchers", "Explore our Malaysian research network", "/researchers"],
   ["Handbook", "Find a topic and plan your first project", HANDBOOK_URL],
-  ["Malaysia Science Scholar’s Programme", "Explore eight weeks of mentored research", null],
+  ["Malaysia Science Scholar’s Programme", "Join Malaysia’s 1st STEM research programme available for youth", null],
 ] as const;
 
 // Two currents turn through each other, then share the same fine tail.

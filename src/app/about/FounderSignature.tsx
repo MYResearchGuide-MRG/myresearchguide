@@ -36,7 +36,7 @@ export default function FounderSignature() {
       <a href="https://dunlichan.com/" className={styles.credit}>
         <span>Dun Li Chan</span>
         <small>Founder, MYResearchGuide</small>
-        <time dateTime="2026-12-28">28 December 2026</time>
+        <time dateTime="2026-01-07">Est. January 7th, 2026</time>
       </a>
     </footer>
   );
