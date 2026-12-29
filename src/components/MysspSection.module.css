@@ -18,7 +18,7 @@
   .description + .description { margin-bottom: 24px; }
 }
 @media (max-width: 599px) {
-  .section { padding: 0 20px 64px; }
+  .section { padding-block: 0 64px; }
   .heading { margin-bottom: 24px; font-size: var(--section-size); }
   .copy { padding: 28px 24px; }
   .lead { font-size: 23px; }

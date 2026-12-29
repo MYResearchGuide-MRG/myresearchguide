@@ -149,7 +149,7 @@ export default function ResearcherGrid({
   const anyFilter = uni !== ALL || level !== ALL || field !== ALL || !!query;
 
   return (
-    <section className={`${geist.className} ${styles.section}`}>
+    <section className={`${geist.className} ${styles.section} site-content`}>
       <div className={styles.heading}>
         <h1>
           Our Researchers.
@@ -161,7 +161,7 @@ export default function ResearcherGrid({
       </div>
 
       {/* University logo marquee — click a logo to filter by that university */}
-      <div className={`${styles.marquee} !max-w-6xl !mx-auto !mb-12`}>
+      <div className={`${styles.marquee} !mb-12`}>
         <UniMarquee
           names={uniNames}
           activeName={uni === ALL ? undefined : uni}
@@ -170,7 +170,7 @@ export default function ResearcherGrid({
       </div>
 
       {/* Search + Filters */}
-      <div className={`${styles.filters} !max-w-7xl !mx-auto !mb-12`}>
+      <div className={`${styles.filters} !mb-12`}>
         <div className="!flex !flex-col lg:!flex-row !gap-3 lg:!items-center">
           <div className="!relative !flex-1">
             <Search
@@ -221,7 +221,7 @@ export default function ResearcherGrid({
 
       {/* Grid */}
       <LayoutGroup>
-        <div className={`${styles.grid} !max-w-7xl !mx-auto !grid !grid-cols-1 sm:!grid-cols-2 lg:!grid-cols-3 !gap-6`}>
+        <div className={`${styles.grid} !grid !grid-cols-1 sm:!grid-cols-2 lg:!grid-cols-3 !gap-6`}>
         <AnimatePresence mode="popLayout" initial={false}>
           {filtered.length === 0 ? (
             <motion.div

@@ -1,5 +1,5 @@
 .section {
-  padding: 96px 32px;
+  padding-block: 96px;
   min-height: 60vh;
   background: var(--site-background);
   color: var(--foreground);
@@ -59,7 +59,7 @@
 }
 
 @media (max-width: 767px) {
-  .section { padding: 64px 20px; }
+  .section { padding-block: 64px; }
   .heading { margin-bottom: 32px; }
   .heading p { margin-top: 16px; }
 }

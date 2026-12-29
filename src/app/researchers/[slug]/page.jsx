@@ -100,8 +100,8 @@ export default async function ResearcherDetail({ params }) {
     <main className="relative min-h-screen bg-site-background overflow-x-hidden">
       <NewNav />
 
-      <section className="!px-4 md:!px-8 !pt-40 !pb-24 !bg-site-background !text-white">
-        <div className="!max-w-3xl !mx-auto">
+      <section className="site-content !pt-40 !pb-24 !bg-site-background !text-white">
+        <div>
           <Link
             href="/researchers"
             className="!inline-flex !items-center !gap-2 !text-zinc-500 hover:!text-white !text-sm !mb-10 !no-underline !transition-colors"

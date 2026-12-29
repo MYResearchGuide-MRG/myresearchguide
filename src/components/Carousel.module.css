@@ -3,7 +3,7 @@
   z-index: 10;
   width: 100%;
   margin: 0;
-  padding: 32px 24px 28px;
+  padding: 32px var(--site-gutter) 28px;
   background: var(--site-background);
   scroll-margin-top: 110px;
 }
@@ -82,7 +82,7 @@
 }
 
 @media (max-width: 600px) {
-  .section { padding: 24px 20px 12px; }
+  .section { padding-block: 24px 12px; }
   .caption { max-width: 360px; margin-bottom: 24px; font-size: 15px; }
   .group { gap: 24px; padding-right: 24px; }
   .item { flex-basis: 84px; width: 84px; height: 60px; }

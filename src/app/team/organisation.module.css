@@ -10,7 +10,7 @@
   --org-subtle: #71717a;
   --org-focus: rgba(255, 255, 255, 0.45);
   position: relative;
-  padding: 0 clamp(1rem, 5vw, 4rem);
+  padding-inline: var(--site-gutter);
   color: var(--org-text);
   background: transparent;
 }
@@ -18,7 +18,7 @@
 .organisationHeader,
 .graphSurface,
 .advisorsSection {
-  width: min(100%, 76rem);
+  width: min(100%, var(--site-width));
   margin-inline: auto;
 }
 
@@ -655,10 +655,6 @@
 }
 
 @media (max-width: 767px) {
-  .organisation {
-    padding: 0 1.25rem;
-  }
-
   .organisationHeader {
     padding: 3.5rem 0 3rem;
   }

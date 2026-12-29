@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: center;
   min-height: calc(100svh - 64px);
-  padding: clamp(96px, 12svh, 144px) 32px 64px;
+  padding-block: clamp(96px, 12svh, 144px) 64px;
   overflow: clip;
   background: var(--site-background);
   color: var(--foreground);
@@ -25,7 +25,7 @@
 }
 
 @media (max-width: 767px) {
-  .section { padding: 48px 24px 48px; }
+  .section { padding-block: 48px; }
   .title { font-size: clamp(38px, 8.5vw, 54px); }
 }
 
@@ -34,6 +34,5 @@
 }
 
 @media (max-width: 399px) {
-  .section { padding-inline: 20px; }
   .title { font-size: 36px; }
 }

@@ -9,10 +9,10 @@
 }
 
 .shell {
-  --available: calc(100vw - 2 * var(--site-gutter) + 36px);
+  --available: calc(100vw - 2 * clamp(20px, 5.7vw, 100px) + 36px);
   position: relative;
   width: 100%;
-  max-width: min(calc(var(--site-width) + 36px), var(--available));
+  max-width: min(1276px, var(--available));
   margin-top: 0;
   border: 1px solid transparent;
   border-radius: var(--radius-xl);

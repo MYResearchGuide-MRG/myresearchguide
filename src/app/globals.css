@@ -50,10 +50,10 @@
   --color-5: hsl(295 100% 45%);
   --brand: hsl(50 100% 50%);
   --site-background: var(--background);
-  --site-width: 1240px;
+  --site-width: 992px;
   --site-nav-height: 62px;
   --button-radius: var(--radius);
-  --site-gutter: clamp(20px, 5.7vw, 100px);
+  --site-gutter: clamp(28px, 5.7vw, 100px);
   --ink-muted: var(--muted-foreground);
   --title-size: clamp(30px, 3.2vw, 54px);
   --section-size: clamp(25px, 2.22vw, 36px);
@@ -61,6 +61,11 @@
   --font-caption: "Geist Mono Variable", monospace;
   --site-background-rgb: 0 0 0;
   --card-background: var(--card);
+}
+
+.site-content {
+  width: min(var(--site-width), 100% - 2 * var(--site-gutter));
+  margin-inline: auto;
 }
 
 html {

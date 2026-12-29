@@ -39,7 +39,6 @@
   .feature h3 button { font-size: 16px; }
 }
 @media (max-width: 1079px) {
-  .inner { max-width: 760px; }
   .showcase { grid-template-columns: minmax(0, 1fr); }
   .heading { margin-bottom: 28px; }
   .features { display: contents; }
@@ -50,7 +49,7 @@
   .detail p { padding-bottom: 22px; }
 }
 @media (max-width: 599px) {
-  .section { padding: 0 20px 64px; }
+  .section { padding-block: 0 64px; }
   .heading h2 { font-size: var(--section-size); }
   .detail p { font-size: 13px; }
   .featureList, .demo { padding: 22px; }

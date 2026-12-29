@@ -119,7 +119,7 @@ export default function VerticalContactSection() {
         </div>
       )}
 
-      <div className="!relative !z-10 !max-w-6xl !w-full !mx-auto !grid !grid-cols-1 lg:!grid-cols-2 !gap-16 lg:!gap-24 !items-center">
+      <div className="!relative !z-10 site-content !grid !grid-cols-1 lg:!grid-cols-2 !gap-16 lg:!gap-24 !items-center">
         {/* LEFT — statement + contact methods */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
