@@ -1,5 +1,5 @@
 .section {
-  padding: 8px var(--site-gutter) 104px;
+  padding: var(--home-section-padding) var(--site-gutter);
   scroll-margin-top: 110px;
   color: var(--foreground);
   background: var(--site-background);
@@ -37,8 +37,8 @@
 .copy p {
   margin: 12px 0 0;
   color: var(--ink-muted);
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: 16px;
+  line-height: 1.625;
   text-wrap: pretty;
 }
 
@@ -56,7 +56,7 @@
 }
 .topics button {
   width: 100%;
-  padding-block: 5px;
+  padding-block: 8px;
   text-align: left;
   color: #ededed;
   font: inherit;
@@ -72,10 +72,10 @@
   grid-template-rows: 0fr;
   opacity: 0;
   color: var(--ink-muted);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 400;
   letter-spacing: -.01em;
-  line-height: 1.55;
+  line-height: 1.625;
   transition: grid-template-rows 260ms cubic-bezier(.22,.72,.25,1), opacity 180ms;
 }
 .detail > span { min-height: 0; overflow: hidden; }
@@ -95,6 +95,7 @@
   background: var(--primary);
   color: var(--primary-foreground);
   font-size: 13px;
+  font-weight: 500;
   text-decoration: none;
 }
 
@@ -262,7 +263,6 @@
   .showcase { column-gap: 32px; }
 }
 @media (max-width: 859px) {
-  .section { padding-block: 0 64px; }
   .inner h2 { margin-bottom: 28px; }
   .showcase { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; row-gap: 18px; }
   .copy, .topics, .preview, .fullHandbook { grid-column: 1; grid-row: auto; }

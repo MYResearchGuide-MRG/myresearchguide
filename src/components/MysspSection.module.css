@@ -1,4 +1,4 @@
-.section { padding: 0 var(--site-gutter) 104px; overflow-x: clip; background: var(--site-background); color: var(--foreground); scroll-margin-top: 110px; }
+.section { padding: var(--home-section-padding) var(--site-gutter); overflow-x: clip; background: var(--site-background); color: var(--foreground); scroll-margin-top: 110px; }
 .inner { max-width: var(--site-width); margin-inline: auto; }
 .heading { max-width: 980px; margin: 0 0 36px; font: inherit; font-size: var(--section-size); font-weight: 400; line-height: 1.2; letter-spacing: -.025em; text-wrap: balance; }
 .heading span { white-space: nowrap; }
@@ -8,9 +8,9 @@
 .overview { composes: split from "./ui/illustrated-section.module.css"; }
 .copy { display: flex; flex-direction: column; align-items: flex-start; }
 .lead { max-width: 440px; margin: 0; font-size: clamp(21px, 1.7vw, 25px); line-height: 1.35; letter-spacing: -.035em; }
-.description { max-width: 425px; margin: 22px 0 0; color: var(--ink-muted); font-size: 15px; line-height: 1.8; }
+.description { max-width: 425px; margin: 22px 0 0; color: var(--ink-muted); font-size: 16px; line-height: 1.625; }
 .description + .description { margin: 14px 0 32px; }
-.link { composes: light from "./ui/action-motion.module.css"; box-shadow: 0 0 18px #ffffff23; display: inline-flex; align-items: center; justify-content: center; gap: 24px; min-height: 38px; padding: 8px 20px; border: 1px solid #eee; border-radius: var(--button-radius); background: #eee; color: #111; font-size: 13px; line-height: 20px; text-decoration: none; }
+.link { composes: light from "./ui/action-motion.module.css"; box-shadow: 0 0 18px #ffffff23; display: inline-flex; align-items: center; justify-content: center; gap: 24px; min-height: 40px; font-weight: 500; padding: 8px 20px; border: 1px solid #eee; border-radius: var(--button-radius); background: #eee; color: #111; font-size: 13px; line-height: 20px; text-decoration: none; }
 .link:hover { background: #d4d4d4; }
 .link:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
 @media (max-width: 859px) {
@@ -19,9 +19,7 @@
   .description + .description { margin-bottom: 24px; }
 }
 @media (max-width: 599px) {
-  .section { padding-block: 0 64px; }
   .heading { margin-bottom: 24px; font-size: var(--section-size); }
   .lead { font-size: 23px; }
-  .description { font-size: 14px; line-height: 1.75; }
 }
 @media (prefers-reduced-motion: reduce) { .link { transition: none; } }

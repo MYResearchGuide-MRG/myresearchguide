@@ -1,7 +1,7 @@
 .section {
   position: relative;
   overflow-x: clip;
-  padding: 88px var(--site-gutter) 104px;
+  padding: var(--home-section-padding) var(--site-gutter);
   color: var(--foreground);
   background: var(--site-background);
 }
@@ -64,7 +64,7 @@
 .actions a { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 40px; font-size: 14px; line-height: 20px; text-decoration: none; }
 .actions a > span { min-width: 0; text-align: center; }
 .actions svg { flex-shrink: 0; }
-.primary { composes: light from "./ui/action-motion.module.css"; padding: 0 18px; border-radius: var(--button-radius); box-shadow: 0 0 24px #ffffff21; color: var(--primary-foreground); background: var(--primary); }
+.primary { composes: light from "./ui/action-motion.module.css"; font-weight: 500; padding: 0 18px; border-radius: var(--button-radius); box-shadow: 0 0 24px #ffffff21; color: var(--primary-foreground); background: var(--primary); }
 .secondary { composes: text from "./ui/action-motion.module.css"; color: #ededee; }
 .actions a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .figure {
@@ -141,13 +141,11 @@
   .art { max-width: 450px; }
 }
 @media (max-width: 599px) {
-  .section { padding-block: 48px 60px; }
   .heading { margin-bottom: 28px; font-size: var(--section-size); }
-  .intro { font-size: 15px; }
+  .intro { font-size: 16px; line-height: 1.625; }
   .stat { margin-block: 26px; gap: 16px; }
   .stat strong { font-size: 52px; }
   .stat p { font-size: 14px; }
-  .stat p span { font-size: 13px; }
   .actions { gap: 6px 16px; }
   .actions svg { width: 14px; height: 14px; }
   .countryMarker { width: 104px; height: 44px; gap: 5px; font-size: 10px; }

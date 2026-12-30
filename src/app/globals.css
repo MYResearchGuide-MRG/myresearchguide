@@ -64,9 +64,18 @@
   --card-background: var(--card);
 }
 
-/* Match MYSSP’s narrower homepage sections and footer. */
+/* Match the MYSSP homepage's section width and vertical spacing. */
 main#home {
   --site-width: 992px;
+  --home-section-padding: 32px;
+}
+
+@media (min-width: 768px) {
+  main#home { --home-section-padding: 52px; }
+}
+
+main#home > div > section {
+  margin-bottom: clamp(32px, 4.5vw, 64px);
 }
 
 .site-content {

@@ -1,5 +1,6 @@
 .section {
-  padding: 0 var(--site-gutter) 24px;
+  padding-inline: var(--site-gutter);
+  padding-block: var(--home-section-padding, 0 24px);
   background: var(--site-background);
   color: var(--foreground);
   scroll-margin-top: 116px;
@@ -35,7 +36,7 @@
   justify-content: space-between;
   gap: 24px;
   width: 100%;
-  min-height: 66px;
+  min-height: 74px;
   padding: 22px 26px;
   border: 0;
   border-radius: inherit;
@@ -79,7 +80,7 @@
 }
 
 @media (max-width: 599px) {
-  .section { padding-block: 0; }
+  .section { padding-block: var(--home-section-padding, 0); }
   .inner { gap: 18px; }
   .intro h2 { max-width: 290px; font-size: 28px; }
   .intro > p { font-size: 13px; }

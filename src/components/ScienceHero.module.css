@@ -43,7 +43,7 @@
 .actions a {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
+  min-height: 40px;
   border-radius: var(--button-radius);
   text-decoration: none;
   font-size: 14px;
@@ -52,6 +52,7 @@
 
 .primary {
   composes: light from "./ui/action-motion.module.css";
+  font-weight: 500;
   color: var(--primary-foreground);
   background: var(--primary);
   padding: 0 23px;
@@ -188,7 +189,6 @@
 
 /* Keep the full wave below the heading on tablets, including in portrait. */
 @media (min-width: 768px) and (max-width: 1023px) {
-  .hero { min-height: min(880px, 100svh - var(--site-nav-height)); }
   .title { font-size: clamp(32px, 4vw, 40px); }
   .paths { height: clamp(340px, 50svh, 470px); }
   .paths a { padding-inline: 16px; font-size: 16px; }
@@ -196,9 +196,9 @@
   .arc { height: calc(100% - 100px); }
 }
 @media (max-width: 767px) {
-  .title { font-size: clamp(27px, 7vw, 37px); line-height: 1.24; }
+  .title { font-size: min(8.4vw, 44px); line-height: 1.12; letter-spacing: -.045em; }
   .actions { gap: 18px; margin-top: 24px; }
-  .actions a { font-size: 13px; min-height: 40px; }
+  .actions a { font-size: 13px; }
   .primary { padding: 0 15px; }
   .paths {
     height: auto;
