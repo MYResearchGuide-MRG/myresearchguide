@@ -19,12 +19,8 @@
 .logo[data-fit="cover"] img { object-fit: cover; }
 .card h3 { margin: 0 0 14px; color: var(--foreground); font: inherit; font-size: 20px; font-weight: 500; line-height: 1.35; letter-spacing: -.025em; }
 .card p { margin: 0 0 24px; color: var(--ink-muted); font-size: 14px; line-height: 1.75; }
-.visit { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-top: auto; color: #ddd; font-size: 13px; line-height: 20px; text-decoration: none; }
-.visit span { position: relative; }
-.visit span::after { content: ""; position: absolute; inset: auto 0 -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 250ms ease; }
+.visit { composes: text from "../../components/ui/action-motion.module.css"; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-top: auto; color: #ddd; font-size: 13px; line-height: 20px; text-decoration: none; }
 .visit svg { flex-shrink: 0; }
-.visit:hover, .visit:focus-visible { color: #fff; text-decoration: none; }
-.visit:hover span::after, .visit:focus-visible span::after { transform: scaleX(1); }
 .visit:focus-visible { outline: 2px solid #eee; outline-offset: 5px; border-radius: 2px; }
 .sponsorGrid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; align-items: stretch; }
 .sponsorHeading { color: #e3c899; background: linear-gradient(110deg, #c39442 0%, #f2d998 22%, #fff0c7 38%, #d6aa59 56%, #f4dda2 75%, #c39442 100%); background-size: 250% 100%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
@@ -111,5 +107,5 @@
   .angelCopy p { margin: 14px 0 18px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .card, .sponsorCard::before, .angelCard, .angelCard::before, .carousel .control, .visit span::after { transition: none; }
+  .card, .sponsorCard::before, .angelCard, .angelCard::before, .carousel .control { transition: none; }
 }

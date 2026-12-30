@@ -75,7 +75,7 @@ export default function LoginPage() {
         <div className="!flex !items-center !justify-between !text-sm">
           <Link
             href="/forgot-password"
-            className="!text-zinc-500 hover:!text-white !no-underline !transition-colors"
+            className="!text-zinc-500 hover:!opacity-[.78] !no-underline !transition-opacity !duration-200"
           >
             Forgot password?
           </Link>

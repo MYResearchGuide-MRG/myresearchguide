@@ -28,14 +28,13 @@
 .story p a {
   color: var(--foreground);
   text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat,
-    linear-gradient(#555, #555) left bottom / 100% 1px no-repeat;
+  background: linear-gradient(#555, #555) left bottom / 100% 1px no-repeat;
 }
-.story p a:is(:hover, :focus-visible) { background-size: 100% 1px, 100% 1px; }
+.story p a:hover { color: #c5c5ca; }
 .story a:focus-visible { outline: 2px solid white; outline-offset: 4px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .story p a { transition: background-size 320ms cubic-bezier(.22,.72,.25,1); }
+  .story p a { transition: color 200ms ease; }
   .story { animation: appear 530ms 130ms cubic-bezier(.22,.72,.25,1) backwards; }
 }
 

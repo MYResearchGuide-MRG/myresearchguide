@@ -126,16 +126,9 @@
   text-wrap: balance;
   transition: color 200ms;
 }
-.paths a:is(:hover,:focus-visible) { color: #fff; }
+.paths a:hover { color: #c5c5ca; }
 .paths a:is(:hover,:focus-visible) small { color: #d5d6db; }
-.pathName {
-  padding-bottom: 2px;
-  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  transition: background-size 220ms ease;
-}
-.paths a:focus-visible .pathName { background-size: 100% 1px; }
+.pathName { padding-bottom: 2px; }
 
 /* Shade the shared canvas and caption together, without moving the links. */
 .paths a::after {
@@ -150,7 +143,6 @@
 .paths:has(a:focus-visible) a:not(:focus-visible)::after { opacity: 1; }
 @media (hover: hover) and (pointer: fine) {
   .paths:has(a:hover):not(:has(a:focus-visible)) a:not(:hover)::after { opacity: 1; }
-  .paths a:hover .pathName { background-size: 100% 1px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -221,5 +213,5 @@
   .primary { padding: 0 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .paths a, .paths a::after, .paths small, .pathName, .actions a { transition: none; }
+  .paths a, .paths a::after, .paths small, .actions a { transition: none; }
 }

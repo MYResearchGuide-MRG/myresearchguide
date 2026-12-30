@@ -207,14 +207,14 @@ export default function ArticleList({
                   href={`/events/${a.slug}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="!shrink-0 !text-xs !text-zinc-400 hover:!text-white !no-underline !transition-colors"
+                  className="!shrink-0 !text-xs !text-zinc-400 hover:!opacity-[.78] !no-underline !transition-opacity !duration-200"
                 >
                   View
                 </Link>
               ) : null}
               <Link
                 href={`/dashboard/articles/${a.slug}/edit`}
-                className="!shrink-0 !text-xs !text-zinc-400 hover:!text-white !no-underline !transition-colors"
+                className="!shrink-0 !text-xs !text-zinc-400 hover:!opacity-[.78] !no-underline !transition-opacity !duration-200"
               >
                 Edit
               </Link>

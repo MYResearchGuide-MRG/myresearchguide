@@ -11,7 +11,6 @@
 .content a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 14px; }
 .content :is(a, summary):focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .back { composes: text from "../../components/ui/action-motion.module.css"; color: #d5d5d8; }
-.back:hover { color: white; }
 .actions { display: flex; align-items: center; justify-content: center; gap: 26px; margin-top: 26px; }
 .actions .action { box-shadow: 0 0 26px #ffffff26; }
 .resource { composes: text from "../../components/ui/action-motion.module.css"; color: var(--foreground); }

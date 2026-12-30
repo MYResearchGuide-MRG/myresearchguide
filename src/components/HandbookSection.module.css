@@ -215,8 +215,9 @@
 .page h4 a {
   color: inherit;
   text-decoration: none;
+  transition: color 200ms ease;
 }
-.page h4 a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.page h4 a:hover { color: #c5c5ca; }
 .page p { margin: 0 0 14px; }
 .callout {
   display: flex;

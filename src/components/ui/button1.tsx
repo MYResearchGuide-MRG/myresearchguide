@@ -17,7 +17,7 @@ const buttonVariants = cva(
         secondary:
           "!bg-secondary !text-secondary-foreground hover:!bg-secondary/80",
         ghost: "hover:!bg-accent hover:!text-accent-foreground",
-        link: "!text-primary !underline-offset-4 hover:!underline",
+        link: "!text-primary !no-underline !duration-200 hover:!text-[#c5c5ca]",
       },
       size: {
         // Added ! to ensure Tailwind sizing takes absolute priority

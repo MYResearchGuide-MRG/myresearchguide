@@ -63,7 +63,7 @@ export default async function EventsPage() {
           <p className="!mb-4 !text-base !leading-relaxed !text-zinc-300">
             {MYSSP_DESCRIPTION}
           </p>
-          <span className="!inline-flex !items-center !gap-1.5 !text-sm md:!text-base !font-semibold !text-white group-hover:!underline">
+          <span className="!inline-flex !items-center !gap-1.5 !text-sm md:!text-base !font-semibold !text-white !transition-opacity !duration-200 group-hover:!opacity-[.78]">
             Visit the MYSSP website
             <ArrowUpRight size={18} aria-hidden />
           </span>

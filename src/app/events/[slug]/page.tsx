@@ -64,7 +64,7 @@ export default async function ArticleDetail({
         <div>
           <Link
             href="/events"
-            className="!inline-flex !items-center !gap-2 !text-muted-foreground hover:!text-white !text-sm !mb-10 !no-underline !transition-colors"
+            className="!inline-flex !items-center !gap-2 !text-muted-foreground hover:!opacity-[.78] !text-sm !mb-10 !no-underline !transition-opacity !duration-200"
           >
             <ArrowLeft size={15} />
             All events
@@ -85,7 +85,7 @@ export default async function ArticleDetail({
               author.role === "researcher" ? (
                 <Link
                   href={`/researchers/${slugify(author.name)}`}
-                  className="hover:!text-white !transition-colors !no-underline"
+                  className="hover:!opacity-[.78] !transition-opacity !duration-200 !no-underline"
                 >
                   {author.name}
                 </Link>

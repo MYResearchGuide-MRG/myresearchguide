@@ -35,7 +35,7 @@ export default function AuthShell({
         </div>
 
         <p className="!text-center !text-xs !text-zinc-600 !mt-6">
-          <Link href="/" className="!text-muted-foreground hover:!text-white !no-underline !transition-colors">
+          <Link href="/" className="!text-muted-foreground hover:!opacity-[.78] !no-underline !transition-opacity !duration-200">
             ← Back to site
           </Link>
         </p>
