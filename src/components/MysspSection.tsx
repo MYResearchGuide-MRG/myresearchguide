@@ -16,12 +16,12 @@ export default function MysspSection() {
               Built exclusively for students who have the greatest passion in what they do.
             </p>
             <p className={styles.description}>
-              Spend three months on a STEM research project working in a team of up to three,
-              and produce a live presentation, written report and video summary to a panel of academic judges.
+              Students spend 10 weeks on a STEM research project with a research mentor
+              from Cambridge, NUS, Warwick or another university.
             </p>
             <p className={styles.description}>
-              Project teams are led by mentors from our network of postgraduate researchers
-              at institutions including Cambridge, NUS, Warwick and HKUST.
+              Exclusively for the best of the best in STEM, with selection driven by merit
+              rather than diversity for diversity’s sake.
             </p>
             <MysspLink className={styles.link}>
               Explore MYSSP <ArrowUpRight size={15} aria-hidden="true" />
