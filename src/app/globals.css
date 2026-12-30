@@ -50,7 +50,8 @@
   --color-5: hsl(295 100% 45%);
   --brand: hsl(50 100% 50%);
   --site-background: var(--background);
-  --site-width: 992px;
+  --site-wide-width: 1240px;
+  --site-width: var(--site-wide-width);
   --site-nav-height: 62px;
   --button-radius: var(--radius);
   --site-gutter: clamp(28px, 5.7vw, 100px);
@@ -61,6 +62,11 @@
   --font-caption: "Geist Mono Variable", monospace;
   --site-background-rgb: 0 0 0;
   --card-background: var(--card);
+}
+
+/* Match MYSSP’s narrower homepage sections and footer. */
+main#home {
+  --site-width: 992px;
 }
 
 .site-content {
