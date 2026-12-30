@@ -101,6 +101,15 @@ const partners: Org[] = [
     linkLabel: "Visit Instagram",
     logoFit: "cover",
   },
+  {
+    name: "UMSU FCSIT",
+    logo: "/brands/organisations/umsu-fcsit.webp",
+    description:
+      "The Universiti Malaya Students’ Union branch for the Faculty of Computer Science and Information Technology. It brings students’ concerns about welfare, teaching and facilities to faculty leaders.",
+    link: "https://www.instagram.com/umsu_fcsit/",
+    linkLabel: "Visit Instagram",
+    logoFit: "cover",
+  },
 ];
 
 // Gold-tier sponsors. Platinum tier removed for now.

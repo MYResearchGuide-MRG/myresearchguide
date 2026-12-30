@@ -6,6 +6,8 @@
 
 `sunway-robotics.webp`, `marc.webp` and `imeche-apu.webp` use the logos supplied by the site owner on 10 December 2026. They are lossless WebP copies, resized only where the source exceeds twice the displayed size. No artwork or colours were replaced.
 
+`umsu-fcsit.webp` uses the 2026/27 logo supplied by UMSU FCSIT. The image was cropped to fit the circular card, resized and saved as lossless WebP. The card summarises the branch’s introduction and links to its [official Instagram](https://www.instagram.com/umsu_fcsit/).
+
 Partner description sources, checked on 10 December 2026:
 
 - Sunway Robotics Club: [Sunway University's introduction](https://sunwayuniversity.edu.my/explore/thinkpieces/sunway-university-features-robocon-friendly-match) and [the club's LinkedIn updates](https://www.linkedin.com/company/sunway-robotics-club/). Its [official Linktree](https://linktr.ee/sunwayrobotics) links to Instagram at `sunwayrobotics`. The older Robocon team website describes a separate competition team, so the card uses the club's own social account.
