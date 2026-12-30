@@ -245,10 +245,7 @@ export default function ResearcherGrid({
                     whileHover={
                       prefersReducedMotion
                         ? undefined
-                        : { y: -3, borderColor: "rgba(255,255,255,0.4)" }
-                    }
-                    whileTap={
-                      prefersReducedMotion ? undefined : { scale: 0.99 }
+                        : { borderColor: "rgba(255,255,255,0.4)" }
                     }
                     transition={prefersReducedMotion ? { duration: 0 } : {
                       duration: 0.28,
@@ -340,10 +337,7 @@ export default function ResearcherGrid({
                     {completed ? (
                       <span className="!mt-5 !inline-flex !items-center !gap-1 !text-xs !font-semibold !text-muted-foreground group-hover:!text-white !transition-colors">
                         Read interview
-                        <ArrowRight
-                          size={13}
-                          className="!transition-transform group-hover:!translate-x-0.5"
-                        />
+                        <ArrowRight size={13} />
                       </span>
                     ) : null}
                     */}

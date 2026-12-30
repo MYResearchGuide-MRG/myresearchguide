@@ -334,23 +334,12 @@
   opacity: 0.75;
 }
 
-.moreCue svg {
-  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 .personNode:hover .moreCue,
 .personNode:focus-visible .moreCue,
 .advisorCard:hover .moreCue,
 .advisorCard:focus-visible .moreCue {
   color: var(--org-text);
   opacity: 1;
-}
-
-.personNode:hover .moreCue svg,
-.personNode:focus-visible .moreCue svg,
-.advisorCard:hover .moreCue svg,
-.advisorCard:focus-visible .moreCue svg {
-  transform: translateX(3px);
 }
 
 .personNodeExecutive .personName {
@@ -924,12 +913,7 @@
   bottom: 0;
 }
 
-/* Department motion. Entrances use animations on opacity/transform, hover uses
-   `translate`, so a finished entrance never blocks the hover movement. */
-.treeRoot {
-  transition: translate 350ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
+/* Department entrance animations. */
 .treeBranch[data-shown="false"] .treeRoot,
 .treeBranch[data-shown="false"] .treeLeafButton { opacity: 0; }
 
@@ -966,21 +950,7 @@
   to { clip-path: inset(0); }
 }
 
-/* Keyboard focus only: a clicked button keeps focus after its profile closes,
-   which `:focus-within` would leave highlighted. */
-.treeBranch:hover .treeRoot,
-.treeBranch:has(:focus-visible) .treeRoot {
-  translate: 0 -4px;
-}
-
-.treeLeafButton {
-  transition: translate 300ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
-}
-
-.treeLeafButton:hover,
-.treeLeafButton:focus-visible { translate: 6px 0; }
-
-.treeLeafButton:active { scale: 0.98; }
+.treeLeafButton { transition: background-color 200ms ease; }
 
 /* Light the whole path from the header down to the hovered person: the straight
    runs above it, then that person's own elbow. */
@@ -1008,18 +978,7 @@
     clip-path: none;
     animation: none !important;
     transition: none;
-    translate: none;
   }
-
-  /* Each of these has to match or outrank the hover rule it cancels. */
-  .treeBranch:hover .treeRoot,
-  .treeBranch:has(:focus-visible) .treeRoot,
-  .treeBranch .treeLeafButton:hover,
-  .treeBranch .treeLeafButton:focus-visible {
-    translate: none;
-  }
-
-  .treeBranch .treeLeafButton:active { scale: none; }
 
   .treeBranch .treeLeafButton .avatar img { transition: none; }
 

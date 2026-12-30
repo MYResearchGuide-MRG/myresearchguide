@@ -3,7 +3,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
 import {
   User,
   Type,
@@ -454,15 +453,13 @@ export function ProfileForm({
           </p>
         ) : null}
 
-      <motion.button
+      <button
         type="submit"
         disabled={busy}
-        whileHover={{ scale: 1.01 }}
-        whileTap={{ scale: 0.98 }}
         className="!w-full !mt-2 !bg-white !text-black !rounded-2xl !py-3.5 !text-sm !font-bold hover:!bg-zinc-200 disabled:!opacity-50 !transition-colors !cursor-pointer"
       >
         {busy ? "Saving…" : "Update Profile"}
-      </motion.button>
+      </button>
 
         {saved ? (
           <p className="!text-sm !text-emerald-400">Saved. Your profile is live on the site.</p>

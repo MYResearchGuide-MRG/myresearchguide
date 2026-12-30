@@ -44,10 +44,8 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .archive { transition: border-color 260ms ease; }
-  .archiveLabel svg { transition: transform 260ms ease; }
   .papers img { transition: transform 520ms cubic-bezier(.2,.75,.2,1); }
   .archive[data-visible="false"] img { transform: translateY(54px); }
-  .archive:is(:hover, :focus-visible) .archiveLabel svg { transform: translate(3px, -3px); }
   .archive[data-visible="true"]:is(:hover, :focus-visible) img {
     transform: translate(calc(var(--side) * 36px), 6px) rotate(calc(var(--side) * 16deg));
   }

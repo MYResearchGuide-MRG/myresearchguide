@@ -370,16 +370,14 @@ export default function Editor({
             >
               Preview
             </button>
-            <motion.button
+            <button
               type="button"
               disabled={isPending}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
               onClick={() => startTransition(() => void save("published", true))}
               className={primaryBtn}
             >
               {status === "published" ? "Update" : "Continue"}
-            </motion.button>
+            </button>
             <button
               type="button"
               onClick={() => {

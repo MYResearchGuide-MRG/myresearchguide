@@ -149,7 +149,7 @@ const AnnouncementBanner = () => {
                 className="group !inline-flex !shrink-0 !items-center !gap-1.5 !rounded-lg !bg-white !px-3 !py-1.5 !text-[13px] sm:!text-sm !font-semibold !text-black !no-underline !transition-colors !duration-300 hover:!bg-zinc-200 hover:!text-black"
               >
                 <span>Take a look</span>
-                <SquareArrowOutUpRight className="!h-3.5 !w-3.5 !transition-transform !duration-300 group-hover:!-translate-y-0.5 group-hover:!translate-x-0.5" />
+                <SquareArrowOutUpRight className="!h-3.5 !w-3.5" />
               </a>
 
               <button

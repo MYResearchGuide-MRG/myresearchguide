@@ -141,7 +141,7 @@ const Interview = () => {
                     {/* <a
                       href={speaker.link}
                       target="_blank"
-                      className="!cursor-not-allowed !flex !items-center !justify-center !gap-2 !bg-white !text-black !px-5 !py-2.5 !rounded-xl !font-bold !text-sm !transition-transform !hover:scale-[1.02]"
+                      className="!cursor-not-allowed !flex !items-center !justify-center !gap-2 !bg-white !text-black !px-5 !py-2.5 !rounded-xl !font-bold !text-sm"
                     > */}
                       <NotebookPen size={18} />
                       Coming Soon!
@@ -194,7 +194,7 @@ const Interview = () => {
           className="!group !inline-flex !items-center !gap-2 !bg-transparent !text-white !border !border-white/30 !px-8 !py-3 !rounded-xl !font-bold !text-sm !uppercase !tracking-widest !no-underline !transition-all hover:!bg-white/10 hover:!border-white"
         >
           View all researchers
-          <ArrowRight size={18} className="!transition-transform group-hover:!translate-x-1" />
+          <ArrowRight size={18} />
         </Link>
       </div>
     </section>

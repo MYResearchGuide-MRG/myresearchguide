@@ -162,9 +162,8 @@ export default function VerticalContactSection() {
                 whileHover={
                   prefersReducedMotion
                     ? undefined
-                    : { backgroundColor: "rgba(255,255,255,0.04)", x: 2 }
+                    : { backgroundColor: "rgba(255,255,255,0.04)" }
                 }
-                whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
                 className="!group !flex !items-center !gap-3 sm:!gap-5 !py-5 !border-b !border-white/10 !no-underline !transition-colors hover:!bg-white/[0.03]"
               >
                 <span className="!flex !shrink-0 !items-center !justify-center !w-11 !h-11 !rounded-full !border !border-white/20 !text-white/80 !transition-all !duration-200 group-hover:!border-white group-hover:!text-white group-hover:!bg-white/10">
@@ -187,7 +186,7 @@ export default function VerticalContactSection() {
                 </span>
                 <ArrowRight
                   size={18}
-                  className="!ml-1 sm:!ml-auto !shrink-0 !text-white/30 !transition-all !duration-200 group-hover:!text-white group-hover:!translate-x-1"
+                  className="!ml-1 sm:!ml-auto !shrink-0 !text-white/30 !transition-colors !duration-200 group-hover:!text-white"
                 />
               </motion.a>
             ))}

@@ -85,20 +85,6 @@ function StaggerGroup({ children, className, reduced, as: Tag = motion.div }) {
   );
 }
 
-// Cards animate transform via motion, so CSS only owns colour on hover.
-function cardMotion(reduced) {
-  // Variants stay declared either way so the card always has a definition for
-  // whichever label the parent group is on; dropping them mid-flight would
-  // freeze the card on its last committed keyframe.
-  return reduced
-    ? { variants: staticCardVariants }
-    : {
-        variants: cardVariants,
-        whileHover: { y: -6, transition: { duration: 0.3, ease: EASE } },
-        whileTap: { scale: 0.985, transition: { duration: 0.12 } },
-      };
-}
-
 function getInitials(name) {
   return name
     .split(" ")
@@ -146,7 +132,7 @@ function PersonNode({ person, variant, onSelect, reduced }) {
       className={classNames(styles.personNode, styles[`personNode${variant[0].toUpperCase()}${variant.slice(1)}`])}
       onClick={() => onSelect(person)}
       data-person-control="true"
-      {...cardMotion(reduced)}
+      variants={reduced ? staticCardVariants : cardVariants}
     >
       <Avatar person={person} size={variant} />
       <span className={styles.plate}>
@@ -286,7 +272,7 @@ function AdvisorCard({ person, onSelect, reduced }) {
       className={styles.advisorCard}
       onClick={() => onSelect(person)}
       data-person-control="true"
-      {...cardMotion(reduced)}
+      variants={reduced ? staticCardVariants : cardVariants}
     >
       <Avatar person={person} size="advisor" />
       <span className={styles.plate}>
