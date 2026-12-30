@@ -1,11 +1,11 @@
 .page {
-  --site-width: 992px;
+  --site-gutter: clamp(20px, 5.7vw, 100px);
   font-family: var(--font-site-sans), Arial, sans-serif;
   color: var(--foreground);
 }
 
 .story {
-  width: min(var(--site-width), 100% - 2 * var(--site-gutter));
+  width: min(720px, 100% - 2 * var(--site-gutter));
   margin: 0 auto clamp(84px, 8vw, 120px);
   font-size: clamp(16px, 1.35vw, 18px);
   line-height: 1.72;
