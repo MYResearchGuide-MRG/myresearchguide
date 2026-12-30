@@ -23,7 +23,7 @@ export default function About1() {
               <ResearcherCount />
               <p>
                 Researchers
-                <span>from universities and research labs around the world are part of our community.</span>
+                <span>from top universities and frontier research labs around the world are part of our community.</span>
               </p>
             </div>
             <div className={styles.actions}>
