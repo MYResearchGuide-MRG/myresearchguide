@@ -51,10 +51,12 @@
   --brand: hsl(50 100% 50%);
   --site-background: var(--background);
   --site-wide-width: 1240px;
+  --site-content-width: 992px;
   --site-width: var(--site-wide-width);
   --site-nav-height: 62px;
   --button-radius: var(--radius);
-  --site-gutter: clamp(28px, 5.7vw, 100px);
+  --page-gutter: clamp(28px, 5.7vw, 100px);
+  --site-gutter: var(--page-gutter);
   --ink-muted: var(--muted-foreground);
   --title-size: clamp(30px, 3.2vw, 54px);
   --section-size: clamp(25px, 2.22vw, 36px);
@@ -66,7 +68,7 @@
 
 /* Match the MYSSP homepage's section width and vertical spacing. */
 main#home {
-  --site-width: 992px;
+  --site-width: var(--site-content-width);
   --home-section-padding: 32px;
 }
 

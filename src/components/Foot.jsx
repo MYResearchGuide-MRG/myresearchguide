@@ -7,6 +7,7 @@ import SpotifyIcon from "./SpotifyIcon";
 import { SPOTIFY_SHOW, YOUTUBE_CHANNEL } from "@/data/interviews";
 import DiscordIcon from "./DiscordIcon";
 import { aboutPages } from "@/data/about";
+import { supportPages } from "@/data/support";
 import styles from "./Foot.module.css";
 
 function TikTokIcon() {
@@ -59,11 +60,13 @@ const linkGroups = [
   {
     title: "Explore",
     links: [
+      { label: "Home", href: "/" },
       ...aboutPages.map(({ title, href }) => ({ label: title, href })),
       { label: "Researchers", href: "/researchers" },
       // Restore when there are events to share.
       // { label: "Events", href: "/events" },
       { label: "Partners & Sponsors", href: "/partner-sponsor" },
+      ...Object.values(supportPages).map(({ title, href }) => ({ label: title, href })),
     ],
   },
   {
@@ -74,10 +77,14 @@ const linkGroups = [
         href: "https://myresearchguide.notion.site/MYResearchGuide-2ef8941036278000abe7de2f682a4414",
       },
       { label: "MYSSP", programme: true },
+      { label: "Project Library", href: "https://myssp.myresearchguide.org/#/projects/2026" },
+      { label: "Project Archive", href: "https://myssp.myresearchguide.org/#/project-archive" },
+      { label: "Demo Day Awards", href: "https://myssp.myresearchguide.org/#/awards" },
       {
         label: "MYSSP Resources",
         href: "https://myssp.myresearchguide.org/#/resources",
       },
+      { label: "FAQs", href: "/#faq" },
     ],
   },
   {
@@ -102,10 +109,10 @@ export default function Foot() {
               className={styles.logoLink}
             >
               <Image
-                src="/MRG2W.png"
+                src="/MRG1W.png"
                 alt="MYResearchGuide"
-                width={696}
-                height={304}
+                width={750}
+                height={107}
                 className={styles.logo}
               />
             </Link>

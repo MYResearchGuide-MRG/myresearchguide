@@ -11,8 +11,8 @@
   margin: 0 0 36px;
   font-size: var(--section-size);
   font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -.025em;
+  line-height: 1.16;
+  letter-spacing: -.045em;
   text-wrap: balance;
 }
 .community {

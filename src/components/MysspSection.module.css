@@ -1,6 +1,6 @@
 .section { padding: var(--home-section-padding) var(--site-gutter); overflow-x: clip; background: var(--site-background); color: var(--foreground); scroll-margin-top: 110px; }
 .inner { max-width: var(--site-width); margin-inline: auto; }
-.heading { max-width: 980px; margin: 0 0 36px; font: inherit; font-size: var(--section-size); font-weight: 400; line-height: 1.2; letter-spacing: -.025em; text-wrap: balance; }
+.heading { max-width: 980px; margin: 0 0 36px; font: inherit; font-size: var(--section-size); font-weight: 400; line-height: 1.16; letter-spacing: -.045em; text-wrap: balance; }
 .heading span { white-space: nowrap; }
 @media (min-width: 860px) {
   .heading { margin-bottom: 12px; }

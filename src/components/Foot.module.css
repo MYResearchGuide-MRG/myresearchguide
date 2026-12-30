@@ -1,4 +1,5 @@
 .footer {
+  --site-gutter: var(--page-gutter);
   margin-top: 80px;
   border-top: 1px solid var(--border);
   background: var(--background);
@@ -8,24 +9,26 @@
 :global(#community-invitation) + .footer { margin-top: 0; }
 
 .inner {
-  max-width: calc(var(--site-width) + var(--site-gutter) * 2);
+  max-width: calc(var(--site-content-width) + var(--site-gutter) * 2);
   margin: 0 auto;
   padding: clamp(40px, 5vw, 72px) var(--site-gutter) clamp(12px, 1.6vw, 24px);
 }
 
 .top {
   display: grid;
-  grid-template-columns: 1.55fr 1fr 1.1fr .85fr minmax(max-content, 1fr);
+  grid-template-columns: 1.4fr minmax(max-content, 1.15fr) 1.1fr .85fr minmax(max-content, 1fr);
   align-items: start;
   gap: 32px clamp(18px, 2vw, 32px);
 }
 
-.logoLink { display: block; width: fit-content; max-width: 100%; margin-left: -5px; }
+.logoLink { display: block; width: fit-content; max-width: 100%; }
 .logo {
   display: block;
   width: 185px;
   max-width: 100%;
-  height: auto;
+  height: 46px;
+  object-fit: contain;
+  object-position: left center;
 }
 
 .footer a {
@@ -69,7 +72,7 @@
   text-wrap: balance;
   font-size: 12px;
   line-height: 1.6;
-  color: var(--ink-muted);
+  color: #87878e;
 }
 
 /* All light, including the halftone edge, stays inside the original logo. */

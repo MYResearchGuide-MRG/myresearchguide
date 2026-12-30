@@ -11,9 +11,9 @@
   align-items: center;
   gap: 16px;
   max-width: var(--site-width);
-  min-height: clamp(252px, 24vw, 298px);
+  min-height: clamp(254px, 24vw + 2px, 300px);
   margin-inline: auto;
-  padding: 24px clamp(20px, 2vw, 32px) 24px clamp(36px, 4vw, 56px);
+  padding: 24px clamp(20px, 2vw, 32px) 24px clamp(28px, 4vw, 52px);
   overflow: hidden;
   border: 1px solid var(--panel-line);
   border-radius: var(--radius-xl);
@@ -67,9 +67,9 @@
   margin: 0;
   color: #fff;
   font: inherit;
-  font-size: clamp(24px, 2.5vw, 36px);
-  line-height: 1.2;
-  letter-spacing: -.035em;
+  font-size: var(--section-size);
+  line-height: 1.16;
+  letter-spacing: -.045em;
   text-wrap: balance;
 }
 

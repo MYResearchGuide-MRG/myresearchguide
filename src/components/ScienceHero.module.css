@@ -23,9 +23,9 @@
 
 .title {
   margin: 0;
-  font-size: var(--title-size);
-  line-height: 1.22;
-  letter-spacing: -.025em;
+  font-size: min(3vw, 40px);
+  line-height: 1;
+  letter-spacing: -.06em;
   font-weight: 400;
   text-shadow: 0 0 24px #ffffff18;
 }
@@ -46,13 +46,14 @@
   min-height: 40px;
   border-radius: var(--button-radius);
   text-decoration: none;
-  font-size: 14px;
-  line-height: 1.4;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -.015em;
 }
 
 .primary {
   composes: light from "./ui/action-motion.module.css";
-  font-weight: 500;
   color: var(--primary-foreground);
   background: var(--primary);
   padding: 0 23px;
@@ -182,23 +183,22 @@
 @media (min-width: 768px) and (max-height: 800px) {
   .hero { padding-bottom: 20px; }
   .content { padding-top: clamp(18px, 5svh, 40px); }
-  .title { font-size: clamp(30px, 6svh, var(--title-size)); }
   .paths { height: clamp(310px, 65svh - 100px, 420px); margin-top: 12px; }
   .arc { height: calc(100% - 72px); }
 }
 
 /* Keep the full wave below the heading on tablets, including in portrait. */
 @media (min-width: 768px) and (max-width: 1023px) {
-  .title { font-size: clamp(32px, 4vw, 40px); }
   .paths { height: clamp(340px, 50svh, 470px); }
   .paths a { padding-inline: 16px; font-size: 16px; }
   .paths small { text-wrap: pretty; }
   .arc { height: calc(100% - 100px); }
 }
+@media (max-width: 767px), (max-width: 960px) and (orientation: portrait) {
+  .title { font-size: min(8.4vw, 44px); }
+}
 @media (max-width: 767px) {
-  .title { font-size: min(8.4vw, 44px); line-height: 1.12; letter-spacing: -.045em; }
   .actions { gap: 18px; margin-top: 24px; }
-  .actions a { font-size: 13px; }
   .primary { padding: 0 15px; }
   .paths {
     height: auto;
