@@ -1,6 +1,8 @@
 import Link from "next/link";
+import Image from "next/image";
 import StoryPage from "@/components/StoryPage";
 import MysspLink from "@/components/MysspLink";
+import SpotifyIcon from "@/components/SpotifyIcon";
 import { HANDBOOK_URL } from "@/data/handbook-preview";
 import { SPOTIFY_SHOW, YOUTUBE_CHANNEL } from "@/data/interviews";
 import FounderSignature from "./FounderSignature";
@@ -55,20 +57,37 @@ export default function About() {
           started MYResearchGuide in 2026.
         </p>
       </section>
-      <section>
+      <section id="what-we-do" className={styles.work}>
         <h2>What we do</h2>
         <p>
-          We distilled what we had learnt into a <a href={HANDBOOK_URL}>research handbook</a>{" "}
+          We distilled what we had learnt into a{" "}
+          <a href={HANDBOOK_URL}>
+            <Image src="/graphics/notion-handbook.png" width={18} height={18} alt="" />
+            research handbook
+          </a>{" "}
           that guides you from choosing a topic and finding a mentor to writing your first paper.
         </p>
         <p>
-          We also asked <Link href="/researchers">Malaysian researchers</Link> how
-          they began and what went wrong along the way. Their stories are on{" "}
-          <a href={SPOTIFY_SHOW}>Spotify</a> and{" "}
-          <a href={YOUTUBE_CHANNEL}>YouTube</a>.
+          We also asked{" "}
+          <Link href="/researchers">Malaysian researchers</Link>{" "}
+          how they began and what went wrong along the way. Their stories are on{" "}
+          <a href={SPOTIFY_SHOW} className={styles.spotify}>
+            <SpotifyIcon size={18} />Spotify
+          </a>{" "}and{" "}
+          <a href={YOUTUBE_CHANNEL}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect y="3.5" width="24" height="17" rx="4.5" fill="#ff0033" />
+              <path d="M9.6 8.3v7.4L16 12z" fill="white" />
+            </svg>
+            YouTube
+          </a>.
         </p>
         <p>
-          We then founded the <MysspLink>Malaysia Science Scholar’s Programme (MYSSP)</MysspLink>,
+          We then founded the{" "}
+          <MysspLink className={styles.programme}>
+            <span><Image src="/brands/myssp-mark.png" width={18} height={18} alt="" />Malaysia</span>{" "}
+            Science Scholar’s Programme (MYSSP)
+          </MysspLink>,
           Malaysia’s first STEM research mentorship programme for pre-university
           and undergraduate students. In our first year, teams of up to three
           worked with a researcher on a research problem for eight weeks.
@@ -77,7 +96,10 @@ export default function About() {
           Each team wrote a paper setting out their question, their approach
           and their findings. All 13 teams
           presented their work at our{" "}
-          <a href="https://myssp.myresearchguide.org/#/awards/2026">first Demo Day</a>.
+          <a href="https://myssp.myresearchguide.org/#/awards/2026">
+            <Image src="/brands/myssp-mark.png" width={18} height={18} alt="" />
+            first Demo Day
+          </a>.
         </p>
         <ProjectArchive />
       </section>

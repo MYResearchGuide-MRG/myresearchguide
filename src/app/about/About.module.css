@@ -1,3 +1,30 @@
+.work {
+  scroll-margin-top: 6rem;
+}
+
+.work p a:not(.programme),
+.programme > span {
+  white-space: nowrap;
+}
+
+.work p a :is(img, svg) {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: .25em;
+  object-fit: contain;
+  vertical-align: -.14em;
+  opacity: .85;
+}
+
+.spotify svg { stroke: #000; }
+.spotify circle { fill: #1ed760; stroke: none; }
+.work p a:is(:hover, :focus-visible) :is(img, svg) { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .work p a :is(img, svg) { transition: opacity 180ms ease; }
+}
+
 .archive {
   display: flex;
   align-items: center;
