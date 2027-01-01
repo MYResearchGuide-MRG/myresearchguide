@@ -1,0 +1,17 @@
+{
+  "name": "mrg-discord-notes",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env index.ts",
+    "test": "node --test *.test.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@discordjs/voice": "^0.19.0",
+    "discord.js": "^14.22.1",
+    "opusscript": "^0.1.1"
+  },
+  "devDependencies": { "@types/node": "^22", "typescript": "^5.9.3" }
+}

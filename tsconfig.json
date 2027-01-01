@@ -40,6 +40,8 @@
     "tailwind.config.ts"
 , "src/app/contact/page.jsx"  ],
   "exclude": [
+   "bot",
+   "discord-worker",
     "node_modules"
   ]
 }

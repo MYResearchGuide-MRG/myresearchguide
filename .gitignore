@@ -5,3 +5,7 @@ node_modules
 .env
 .env*.local
 credentials-researchers.txt
+
+# Cloudflare Wrangler local state and secrets
+discord-worker/.wrangler/
+discord-worker/.dev.vars/
